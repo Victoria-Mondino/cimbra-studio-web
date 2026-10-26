@@ -27,7 +27,7 @@ npm run typecheck  # chequeo de tipos
 
 1. Subí el proyecto a un repositorio de GitHub (o GitLab/Bitbucket).
 2. En vercel.com → **Add New → Project**, importá el repo. Vercel detecta Next.js solo; no cambies nada del build.
-3. En **Settings → Environment Variables** agregá `NEXT_PUBLIC_SITE_URL` con tu dominio (ej. `https://cimbrastudio.com`), hacé **Redeploy** y conectá el dominio en **Settings → Domains**.
+3. En **Settings → Environment Variables** agregá `NEXT_PUBLIC_SITE_URL` con tu dominio (hoy: `https://cimbra-studio-ten.vercel.app`), hacé **Redeploy** y conectá el dominio en **Settings → Domains**.
 
 ## Qué reemplazar antes de publicar
 

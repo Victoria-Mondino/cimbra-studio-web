@@ -91,8 +91,8 @@ export const site = {
   name: "Cimbra Studio",
   legalName: "Cimbra Studio",
   slogan: "Construimos sitios WordPress que Google encuentra.",
-  // 👉 REEMPLAZAR: dominio definitivo (también podés usar la variable NEXT_PUBLIC_SITE_URL)
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://cimbrastudio.com").replace(/\/$/, ""),
+  // URL pública actual. Si conectás un dominio propio, cambiala acá o con la variable NEXT_PUBLIC_SITE_URL
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://cimbra-studio-ten.vercel.app").replace(/\/$/, ""),
   locale: "es_AR",
   lang: "es-AR",
   seo: {
