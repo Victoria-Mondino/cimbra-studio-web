@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -9,14 +9,17 @@ import { Loader } from "@/components/layout/Loader";
 import { Cursor } from "@/components/layout/Cursor";
 
 /**
- * Onest con next/font: se descarga en el build y se sirve desde el mismo dominio
- * (cero requests a Google en runtime) con fallback ajustado para evitar CLS.
+ * Onest (variable, pesos 300 a 600) incluida en el proyecto con next/font/local:
+ * el build no depende de Google Fonts y la fuente se sirve desde el mismo dominio,
+ * con fallback ajustado para evitar CLS. Licencia: SIL Open Font License.
  */
-const onest = Onest({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const onest = localFont({
+  src: "./fonts/onest-latin-var.woff2",
+  weight: "300 600",
+  style: "normal",
   variable: "--font-onest",
   display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
 export const metadata: Metadata = {
