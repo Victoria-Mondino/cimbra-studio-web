@@ -45,6 +45,16 @@ export type CaseStudy = {
   imageAlt: string;
 };
 
+export type PortfolioItem = {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  url: string;
+  image: string;
+  imageAlt: string;
+};
+
 export type Testimonial = {
   id: string;
   quote: string;
@@ -139,6 +149,7 @@ export const site = {
 export const nav: ReadonlyArray<NavItem> = [
   { label: "Servicios", href: "/#servicios" },
   { label: "Casos", href: "/#casos" },
+  { label: "Portfolio", href: "/#portfolio" },
   { label: "Proceso", href: "/#proceso" },
   { label: "Nosotros", href: "/#equipo" },
   { label: "Contacto", href: "/#contacto" },
@@ -364,6 +375,60 @@ export const cases: ReadonlyArray<CaseStudy> = [
       "Optimizamos el perfil de Google Business, sumamos páginas por servicio y una estrategia de reseñas que se sostiene.",
     image: "/img/casos/veterinaria-patitas.webp",
     imageAlt: "Forma 3D curva en degradé rosa y violeta sobre fondo negro",
+  },
+];
+
+/* -------------------------------- Portfolio ------------------------------- */
+// Proyectos reales y publicados. Las imágenes son capturas en /public/img/portfolio.
+
+export const portfolioSection = {
+  id: "portfolio",
+  eyebrow: "Portfolio",
+  title: [{ text: "Proyectos que ya están" }, { text: "online", accent: true }] satisfies RichTitle,
+  description: "Tiendas, sitios y sistemas de turnos que diseñamos y desarrollamos. Entrá y probalos.",
+  linkLabel: "Ver sitio",
+};
+
+export const portfolio: ReadonlyArray<PortfolioItem> = [
+  {
+    id: "namy",
+    name: "Ñamy",
+    category: "Tienda online",
+    description:
+      "E-commerce de alimento natural para mascotas: catálogo con filtros por edad, carrito, promociones y una identidad cálida que invita a comprar.",
+    url: "https://namy-ecommerce.vercel.app",
+    image: "/img/portfolio/namy.webp",
+    imageAlt: "Captura de la tienda online Ñamy con un bulldog francés en la portada",
+  },
+  {
+    id: "cabanas-altas-cumbres",
+    name: "Cabañas Altas Cumbres",
+    category: "Turismo · Sitio web",
+    description:
+      "Sitio para un complejo de cabañas en las Sierras de Córdoba: fotos a pantalla completa, ficha de cada cabaña, galería, ubicación y actividades.",
+    url: "https://cabanas-altas-cumbres.vercel.app",
+    image: "/img/portfolio/cabanas.webp",
+    imageAlt: "Captura del sitio de Cabañas Altas Cumbres con montañas nevadas de fondo",
+  },
+  {
+    id: "bella-studio",
+    name: "Bella Studio",
+    category: "Sistema de turnos",
+    description:
+      "App de reservas para un estudio de belleza: cada clienta elige el servicio, ve duración y precio, y saca turno desde el celular.",
+    url: "https://turnos-belleza.vercel.app",
+    image: "/img/portfolio/belleza.webp",
+    imageAlt: "Captura en celular del sistema de reservas de Bella Studio con servicios de pestañas",
+  },
+  {
+    id: "clinica-aurora",
+    name: "Clínica Dental Aurora",
+    category: "Sistema de turnos",
+    description:
+      "Turnos online para una clínica odontológica: reservar en menos de un minuto, consultar el turno ya sacado y acceso privado para la clínica.",
+    url: "https://clinica-dental-turnos.vercel.app",
+    image: "/img/portfolio/clinica.webp",
+    imageAlt: "Captura en celular de la pantalla de turnos de Clínica Dental Aurora",
   },
 ];
 
