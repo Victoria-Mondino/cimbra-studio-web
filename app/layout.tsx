@@ -55,6 +55,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false, email: false, address: false },
+  // Verificación de propiedad en Google Search Console
+  verification: { google: "xg04m864d8PZVsPfPKM1tnLjmYbFhIK6HfRVikyObbM" },
   category: "technology",
   // Íconos: app/icon.svg y app/apple-icon.tsx se detectan solos (convención de archivos de Next)
 };
