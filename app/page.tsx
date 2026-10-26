@@ -1,7 +1,6 @@
 import nextDynamic from "next/dynamic";
 import { Hero } from "@/components/sections/Hero";
 import { Servicios } from "@/components/sections/Servicios";
-import { Casos } from "@/components/sections/Casos";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Testimonios } from "@/components/sections/Testimonios";
 import { Equipo } from "@/components/sections/Equipo";
@@ -26,7 +25,6 @@ export default function HomePage() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Servicios />
-        <Casos />
         <Portfolio />
         <Testimonios />
         <Equipo />

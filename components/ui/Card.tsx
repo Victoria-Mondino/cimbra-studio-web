@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 type CardProps = {
   children: ReactNode;
   className?: string;
-  /** Etiqueta HTML semántica: article para casos y testimonios, li para listas */
+  /** Etiqueta HTML semántica: article para proyectos y testimonios, li para listas */
   as?: ElementType;
   /** Variante clara para secciones con fondo blanco roto */
   tone?: "dark" | "light";

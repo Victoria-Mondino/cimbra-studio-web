@@ -165,11 +165,11 @@ export function Hero() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch lg:col-span-6 lg:justify-end">
               <a
                 data-hero-fade
-                href={hero.featuredCase.href}
+                href={hero.featuredProject.href}
                 className="card-glow group flex min-w-[240px] flex-col justify-between gap-6 p-5 backdrop-blur-md"
               >
                 <span className="flex items-center justify-between gap-4 text-xs uppercase tracking-[0.12em] text-malva">
-                  {hero.featuredCase.label}
+                  {hero.featuredProject.label}
                   <ArrowUpRight
                     size={18}
                     aria-hidden="true"
@@ -178,16 +178,16 @@ export function Hero() {
                 </span>
                 <span className="flex flex-col gap-1">
                   <span className="text-4xl font-medium tracking-[-0.04em] text-blanco-roto">
-                    {hero.featuredCase.metric}
+                    {hero.featuredProject.name}
                   </span>
                   <span className="text-sm text-malva">
-                    {hero.featuredCase.metricLabel} · {hero.featuredCase.client}
+                    {hero.featuredProject.detail}
                   </span>
                 </span>
               </a>
 
               <div data-hero-fade className="card-glow flex min-w-[240px] flex-col justify-between gap-6 p-5 backdrop-blur-md">
-                <ul className="flex -space-x-2" aria-label="Algunos de nuestros clientes">
+                <ul className="flex -space-x-2" aria-label="Algunos de nuestros proyectos">
                   {hero.socialProof.avatars.map((initials, i) => (
                     <li
                       key={initials}

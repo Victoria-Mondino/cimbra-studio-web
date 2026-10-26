@@ -17,17 +17,18 @@ export function Portfolio() {
     <section
       id={portfolioSection.id}
       aria-labelledby={titleId}
-      className="bg-ciruela-gradient grain section-y relative z-10"
+      className="section-y relative z-10 bg-blanco-roto text-negro"
     >
-      <div className="container-x relative z-[2] flex flex-col gap-14 md:gap-20">
+      <div className="container-x flex flex-col gap-14 md:gap-20">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <SectionTitle
             id={titleId}
             eyebrow={portfolioSection.eyebrow}
             title={portfolioSection.title}
+            tone="light"
             className="lg:col-span-7"
           />
-          <p className="max-w-md text-base leading-relaxed text-malva lg:col-span-5 lg:justify-self-end">
+          <p className="max-w-md text-base leading-relaxed text-malva-oscuro lg:col-span-5 lg:justify-self-end">
             {portfolioSection.description}
           </p>
         </div>
@@ -35,7 +36,7 @@ export function Portfolio() {
         <Reveal as="ul" className="grid gap-5 md:grid-cols-2 md:gap-6" y={60} stagger={0.12}>
           {portfolio.map((item) => (
             <li key={item.id} data-reveal>
-              <Card as="article" className="h-full p-3">
+              <Card as="article" tone="light" className="h-full p-3">
                 <a
                   href={item.url}
                   target="_blank"
@@ -56,10 +57,10 @@ export function Portfolio() {
                   </div>
                   <div className="flex flex-1 flex-col gap-3 px-3 pb-4">
                     <div className="flex items-start justify-between gap-4">
-                      <h3 className="text-h3 font-medium text-blanco-roto">{item.name}</h3>
+                      <h3 className="text-h3 font-medium text-negro">{item.name}</h3>
                       <span
                         aria-hidden="true"
-                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 text-blanco-roto transition-colors duration-300 group-hover:border-magenta group-hover:bg-magenta"
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-negro/15 text-negro transition-colors duration-300 group-hover:border-magenta group-hover:bg-magenta group-hover:text-blanco-roto"
                       >
                         <ArrowUpRight
                           size={18}
@@ -67,8 +68,8 @@ export function Portfolio() {
                         />
                       </span>
                     </div>
-                    <p className="max-w-lg text-[0.95rem] leading-relaxed text-malva">{item.description}</p>
-                    <p className="mt-auto pt-2 text-sm font-medium text-magenta-claro">
+                    <p className="max-w-lg text-[0.95rem] leading-relaxed text-malva-oscuro">{item.description}</p>
+                    <p className="mt-auto pt-2 text-sm font-medium text-magenta">
                       {portfolioSection.linkLabel}: {item.url.replace(/^https?:\/\//, "")}
                       <span className="sr-only"> (se abre en una pestaña nueva)</span>
                     </p>

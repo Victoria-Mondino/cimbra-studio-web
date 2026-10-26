@@ -1,6 +1,6 @@
 # Cimbra Studio — Landing
 
-Landing de **Cimbra Studio** (desarrollo web WordPress + SEO) hecha con Next.js (App Router), TypeScript strict, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText, Draggable, Inertia) y Lenis.
+Landing de **Cimbra Studio** (desarrollo web WordPress + SEO) hecha con Next.js (App Router), TypeScript strict, Tailwind CSS v4, GSAP (ScrollTrigger y SplitText) y Lenis.
 
 ## Comandos
 
@@ -16,7 +16,7 @@ npm run typecheck  # chequeo de tipos
 
 | Qué | Dónde |
 | --- | --- |
-| Textos, servicios, casos, testimonios, FAQ, contacto | `content/site.ts` |
+| Textos, servicios, portfolio, testimonios, FAQ, contacto | `content/site.ts` |
 | Textos legales | `content/legal.ts` |
 | Colores, tipografía, tamaños fluidos | `app/globals.css` (`@theme`) |
 | Metadata SEO, Open Graph | `app/layout.tsx`, `app/opengraph-image.tsx` |
@@ -32,8 +32,8 @@ npm run typecheck  # chequeo de tipos
 ## Qué reemplazar antes de publicar
 
 - **Hero**: `public/video/hero-forma-3d.(webm|mp4)` es un loop hecho a partir de `public/img/hero-forma-3d.webp`. Podés cambiarlo por un render 3D animado.
-- **Imágenes**: `public/img/servicios-escultura.webp`, `proceso-niebla.webp`, `equipo-estudio.webp` (ideal: foto real del equipo) y `public/img/casos/*.webp`. Verificá que tengas derechos de uso de cada una.
-- **Contenido de ejemplo**: casos, métricas y testimonios en `content/site.ts` (usá solo datos reales y con permiso).
+- **Imágenes**: `public/img/servicios-escultura.webp`, `proceso-niebla.webp`, `equipo-estudio.webp` (ideal: foto real del equipo) y `public/img/portfolio/*.webp`. Verificá que tengas derechos de uso de cada una.
+- **Contenido de ejemplo**: métricas y testimonios en `content/site.ts` (usá solo datos reales y con permiso).
 - **Ciudad y redes**: `site.contact.city` y `site.socials` en `content/site.ts`.
 - **Dominio y URLs del schema**: `NEXT_PUBLIC_SITE_URL` (o `site.url`).
 - **Envío real del formulario**: integrá Resend, SMTP o tu CRM en `app/actions/contact.ts`.

@@ -8,12 +8,10 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { Draggable } from "gsap/Draggable";
-import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { useGSAP } from "@gsap/react";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText, Draggable, InertiaPlugin, useGSAP);
+  gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
   // Evita refrescos al mostrarse/ocultarse la barra del navegador en mobile
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.defaults({ ease: "power3.out", duration: 1 });
@@ -33,4 +31,4 @@ export const MQ = {
   finePointer: "(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
 } as const;
 
-export { gsap, ScrollTrigger, SplitText, Draggable, InertiaPlugin, useGSAP };
+export { gsap, ScrollTrigger, SplitText, useGSAP };

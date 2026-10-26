@@ -3,7 +3,7 @@
  *  CONTENIDO DEL SITIO — Cimbra Studio
  * ==========================================================
  * Todos los textos viven acá. Editá este archivo para cambiar
- * copys, servicios, casos, testimonios o preguntas frecuentes
+ * copys, servicios, portfolio, testimonios o preguntas frecuentes
  * sin tocar los componentes.
  *
  * Títulos con acento: se escriben como arrays de segmentos.
@@ -30,19 +30,6 @@ export type Service = {
   /** Nombre del servicio para el schema (más descriptivo que el título) */
   schemaName: string;
   isNew?: boolean;
-};
-
-export type CaseStudy = {
-  id: string;
-  client: string;
-  sector: string;
-  location: string;
-  service: string;
-  metric: string;
-  metricLabel: string;
-  summary: string;
-  image: string;
-  imageAlt: string;
 };
 
 export type PortfolioItem = {
@@ -148,7 +135,6 @@ export const site = {
 
 export const nav: ReadonlyArray<NavItem> = [
   { label: "Servicios", href: "/#servicios" },
-  { label: "Casos", href: "/#casos" },
   { label: "Portfolio", href: "/#portfolio" },
   { label: "Proceso", href: "/#proceso" },
   { label: "Nosotros", href: "/#equipo" },
@@ -202,19 +188,18 @@ export const hero = {
   description:
     "Diseñamos y desarrollamos sitios WordPress rápidos, fáciles de editar y pensados para posicionar. Construimos la estructura, la optimizamos y la sostenemos arriba en Google con resultados que se miden.",
   primaryCta: { label: "Pedí tu auditoría gratis", href: "/#contacto" },
-  secondaryCta: { label: "Ver casos", href: "/#casos" },
-  featuredCase: {
-    label: "Caso destacado",
-    client: "Inmobiliaria Norte",
-    metric: "+180%",
-    metricLabel: "tráfico orgánico en 8 meses",
-    href: "#casos",
+  secondaryCta: { label: "Ver portfolio", href: "/#portfolio" },
+  featuredProject: {
+    label: "Proyecto destacado",
+    name: "Ñamy",
+    detail: "Tienda online · Ver portfolio",
+    href: "/#portfolio",
   },
   socialProof: {
     value: "+40",
     label: "sitios WordPress publicados",
-    // Iniciales de clientes para los avatares (sin fotos con copyright)
-    avatars: ["IN", "OS", "VA", "ER"],
+    // Iniciales de proyectos del portfolio para los avatares
+    avatars: ["Ñ", "AC", "BS", "CA"],
   },
   scrollHint: "Deslizá",
 } as const;
@@ -291,90 +276,6 @@ export const services: ReadonlyArray<Service> = [
       "Optimización de velocidad WordPress, Core Web Vitals, seguridad y migraciones sin perder posiciones.",
     icon: Gauge,
     schemaName: "Optimización de velocidad WordPress, mantenimiento, seguridad y migraciones",
-  },
-];
-
-/* ---------------------------------- Casos --------------------------------- */
-// 👉 REEMPLAZAR: casos reales (estos son ejemplos ilustrativos)
-
-export const casesSection = {
-  id: "casos",
-  eyebrow: "Casos de éxito",
-  title: [
-    { text: "Resultados que se" },
-    { text: "miden", accent: true },
-    { text: "en Google" },
-  ] satisfies RichTitle,
-  description: "Proyectos WordPress donde el diseño, la velocidad y el SEO técnico trabajaron juntos.",
-  prevLabel: "Caso anterior",
-  nextLabel: "Caso siguiente",
-};
-
-export const cases: ReadonlyArray<CaseStudy> = [
-  {
-    id: "inmobiliaria-norte",
-    client: "Inmobiliaria Norte",
-    sector: "Inmobiliaria",
-    location: "Córdoba, Argentina",
-    service: "Sitio dinámico con JetEngine + SEO",
-    metric: "+180%",
-    metricLabel: "tráfico orgánico",
-    summary:
-      "Rediseñamos el portal con fichas de propiedades dinámicas y una arquitectura por barrio que hoy capta consultas todos los días.",
-    image: "/img/casos/inmobiliaria-norte.webp",
-    imageAlt: "Forma 3D curva en degradé naranja y violeta sobre fondo negro",
-  },
-  {
-    id: "odontologia-sur",
-    client: "Odontología Sur",
-    sector: "Salud",
-    location: "Rosario, Argentina",
-    service: "Optimización de velocidad WordPress",
-    metric: "4,2 s → 1,1 s",
-    metricLabel: "LCP en mobile",
-    summary:
-      "Limpiamos plugins, optimizamos imágenes y caché, y pasamos los Core Web Vitals en verde sin rehacer el diseño.",
-    image: "/img/casos/odontologia-sur.webp",
-    imageAlt: "Cintas de luz de colores cruzando una sala gris con una persona en movimiento",
-  },
-  {
-    id: "vinoteca-andes",
-    client: "Vinoteca Andes",
-    sector: "E-commerce",
-    location: "Mendoza, Argentina",
-    service: "Tienda WooCommerce + SEO técnico",
-    metric: "Top 3",
-    metricLabel: "en 25 palabras clave",
-    summary:
-      "Tienda WooCommerce nueva con categorías pensadas para búsquedas reales y fichas que posicionan por varietal y bodega.",
-    image: "/img/casos/vinoteca-andes.webp",
-    imageAlt: "Escultura de piezas apiladas sobre rocas oscuras y colinas verdes",
-  },
-  {
-    id: "estudio-rivas",
-    client: "Estudio Contable Rivas",
-    sector: "Servicios profesionales",
-    location: "Madrid, España",
-    service: "Migración a WordPress",
-    metric: "0",
-    metricLabel: "posiciones perdidas en la migración",
-    summary:
-      "Migración sin perder posiciones: mapa de redirecciones 301, control de indexación y seguimiento semanal en Search Console.",
-    image: "/img/casos/estudio-rivas.webp",
-    imageAlt: "Persona frente a una puerta de luz naranja en medio de la niebla",
-  },
-  {
-    id: "veterinaria-patitas",
-    client: "Veterinaria Patitas",
-    sector: "Comercio local",
-    location: "La Plata, Argentina",
-    service: "SEO local y Google Business Profile",
-    metric: "x3",
-    metricLabel: "llamadas desde Google Maps",
-    summary:
-      "Optimizamos el perfil de Google Business, sumamos páginas por servicio y una estrategia de reseñas que se sostiene.",
-    image: "/img/casos/veterinaria-patitas.webp",
-    imageAlt: "Forma 3D curva en degradé rosa y violeta sobre fondo negro",
   },
 ];
 
