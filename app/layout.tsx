@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { site } from "@/content/site";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -74,6 +75,9 @@ export const viewport: Viewport = {
  */
 const noFlashScript = `document.documentElement.classList.add('js')`;
 
+/** Google Analytics 4. Carga después de que la página es interactiva para no afectar la velocidad. */
+const GA_ID = "G-NL6T8J17FX";
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang={site.lang} className={onest.variable} suppressHydrationWarning>
@@ -95,6 +99,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
           <Footer />
         </SmoothScrollProvider>
+
+        {/* Google tag (gtag.js) */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`}
+        </Script>
       </body>
     </html>
   );
