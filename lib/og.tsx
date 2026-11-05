@@ -1,15 +1,14 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/content/site";
+import type { RichTitle } from "@/content/types";
+
+/** Tamaño estándar de imagen Open Graph */
+export const ogSize = { width: 1200, height: 630 };
 
 /**
- * Imagen Open Graph (1200×630) generada en el build.
- * Se usa al compartir el sitio en WhatsApp, LinkedIn, X, Slack, etc.
+ * Dibuja la imagen Open Graph (1200×630) que se ve al compartir el sitio
+ * en WhatsApp, LinkedIn, X, Slack, etc. Se genera en el build.
  */
-export const alt = `${site.name}: desarrollo web en WordPress y SEO`;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-
-export default function OpengraphImage() {
+export function renderOgImage(title: RichTitle, tagline: string) {
   return new ImageResponse(
     (
       <div
@@ -36,19 +35,17 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 76, lineHeight: 1.02, letterSpacing: -3, maxWidth: 980, display: "flex", flexWrap: "wrap" }}>
-            <span>Construimos sitios&nbsp;</span>
-            <span style={{ color: "#e0357f" }}>WordPress&nbsp;</span>
-            <span>que&nbsp;</span>
-            <span style={{ color: "#e0357f" }}>Google&nbsp;</span>
-            <span>encuentra.</span>
+          <div style={{ fontSize: 76, lineHeight: 1.02, letterSpacing: -3, maxWidth: 1000, display: "flex", flexWrap: "wrap" }}>
+            {title.map((seg, i) => (
+              <span key={i} style={{ color: seg.accent ? "#e0357f" : "#f7f7f7", marginRight: 18 }}>
+                {seg.text}
+              </span>
+            ))}
           </div>
-          <div style={{ fontSize: 28, color: "#c9b8c2" }}>
-            Desarrollo web WordPress · SEO técnico · SEO local · WooCommerce
-          </div>
+          <div style={{ fontSize: 28, color: "#c9b8c2" }}>{tagline}</div>
         </div>
       </div>
     ),
-    size,
+    ogSize,
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { portfolio, portfolioSection } from "@/content/site";
+import type { Dictionary } from "@/content/types";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,9 +8,10 @@ import { Reveal } from "@/components/ui/Reveal";
 /**
  * PORTFOLIO (Server Component)
  * Proyectos reales publicados: mockup, categoría, descripción breve y link al sitio.
- * 👉 Para sumar un proyecto, agregalo en `portfolio` dentro de /content/site.ts.
+ * 👉 Para sumar un proyecto, agregalo en `portfolio` dentro de /content/es.ts y /content/en.ts.
  */
-export function Portfolio() {
+export function Portfolio({ t }: { t: Dictionary }) {
+  const { portfolioSection, portfolio, ui } = t;
   const titleId = `${portfolioSection.id}-titulo`;
 
   return (
@@ -71,7 +72,7 @@ export function Portfolio() {
                     <p className="max-w-lg text-[0.95rem] leading-relaxed text-malva-oscuro">{item.description}</p>
                     <p className="mt-auto pt-2 text-sm font-medium text-magenta">
                       {portfolioSection.linkLabel}: {item.url.replace(/^https?:\/\//, "")}
-                      <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                      <span className="sr-only"> {ui.newTab}</span>
                     </p>
                   </div>
                 </a>

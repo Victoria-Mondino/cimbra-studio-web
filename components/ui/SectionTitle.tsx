@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import type { RichTitle } from "@/content/site";
+import type { RichTitle } from "@/content/types";
 import { gsap, MQ, SplitText, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { stats, teamSection } from "@/content/site";
+import { media } from "@/content/config";
+import type { Dictionary } from "@/content/types";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Parallax } from "@/components/ui/Parallax";
 import { Counter } from "@/components/ui/Counter";
@@ -9,7 +10,8 @@ import { Reveal } from "@/components/ui/Reveal";
  * EQUIPO Y NÚMEROS (Server Component)
  * Foto grupal con parallax y contadores que cuentan al entrar en pantalla.
  */
-export function Equipo() {
+export function Equipo({ t }: { t: Dictionary }) {
+  const { teamSection, stats } = t;
   const titleId = `${teamSection.id}-titulo`;
 
   return (
@@ -36,8 +38,8 @@ export function Equipo() {
           {/* 👉 Foto del equipo: reemplazar /public/img/equipo-estudio.webp */}
           <Parallax amount={8} className="aspect-[5/4] w-full rounded-[1.5rem] bg-ciruela lg:col-span-6 md:rounded-[2rem]">
             <Image
-              src={teamSection.photo.src}
-              alt={teamSection.photo.alt}
+              src={media.team.src}
+              alt={teamSection.photoAlt}
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover"
@@ -51,6 +53,7 @@ export function Equipo() {
                   value={stat.value}
                   prefix={stat.prefix}
                   suffix={stat.suffix}
+                  locale={t.numberLocale}
                   className="text-metric font-medium text-negro"
                 />
                 <span className="max-w-[16rem] text-sm leading-snug text-malva-oscuro">{stat.label}</span>

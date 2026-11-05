@@ -9,16 +9,18 @@ type CounterProps = {
   prefix?: string;
   suffix?: string;
   className?: string;
+  /** Formato de números del idioma (es-AR usa punto de miles, en-US coma) */
+  locale?: string;
 };
 
-const format = (n: number) => Math.round(n).toLocaleString("es-AR");
 
 /**
  * Contador que cuenta de 0 al valor final al entrar en pantalla.
  * - El HTML del servidor ya trae el valor final (SEO y sin JS).
  * - Los lectores de pantalla leen siempre el valor final (sr-only); el número animado es aria-hidden.
  */
-export function Counter({ value, prefix = "", suffix = "", className }: CounterProps) {
+export function Counter({ value, prefix = "", suffix = "", className, locale = "es-AR" }: CounterProps) {
+  const format = (n: number) => Math.round(n).toLocaleString(locale);
   const numRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(

@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { hero, media } from "@/content/site";
+import { media } from "@/content/config";
+import type { Dictionary } from "@/content/types";
 import { gsap, MQ, SplitText, useGSAP } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
 import { Button } from "@/components/ui/Button";
@@ -21,7 +22,13 @@ const MAGENTA = "#e0357f";
  * - Efecto cortina: el hero queda pinneado y la sección de servicios sube y lo tapa,
  *   mientras el hero se achica levemente y se oscurece.
  */
-export function Hero() {
+type HeroProps = {
+  hero: Dictionary["hero"];
+  /** aria-label de la lista de avatares */
+  avatarsLabel: string;
+};
+
+export function Hero({ hero, avatarsLabel }: HeroProps) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -117,7 +124,7 @@ export function Hero() {
           <div className="absolute inset-0 bg-negro/45 md:hidden" />
         </div>
 
-        <div className="container-x relative z-[2] flex flex-1 flex-col justify-end gap-10 pb-10 pt-32 md:gap-14 md:pb-14 md:pt-40">
+        <div className="container-x relative z-[2] flex flex-1 flex-col justify-end gap-10 pb-24 pt-32 md:gap-14 md:pb-28 md:pt-40">
           <div className="flex max-w-6xl flex-col gap-6 md:gap-8">
             <p data-hero-fade className="eyebrow text-malva">
               {hero.eyebrow}
@@ -187,7 +194,7 @@ export function Hero() {
               </a>
 
               <div data-hero-fade className="card-glow flex min-w-[240px] flex-col justify-between gap-6 p-5 backdrop-blur-md">
-                <ul className="flex -space-x-2" aria-label="Algunos de nuestros proyectos">
+                <ul className="flex -space-x-2" aria-label={avatarsLabel}>
                   {hero.socialProof.avatars.map((initials, i) => (
                     <li
                       key={initials}

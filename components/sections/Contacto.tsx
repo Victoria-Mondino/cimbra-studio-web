@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { useForm, type Resolver, type UseFormRegisterReturn } from "react-hook-form";
 import { CheckCircle2, Loader2, Mail, MessageCircle, Phone } from "lucide-react";
-import { contactSection, site } from "@/content/site";
+import { site } from "@/content/config";
+import type { ContactMessages, Dictionary, Locale } from "@/content/types";
 import type { ContactFormValues } from "@/lib/contact-schema";
 import { sendContact } from "@/app/actions/contact";
 import { cn } from "@/lib/utils";
@@ -15,13 +16,23 @@ type Status = "idle" | "loading" | "success" | "error";
 /**
  * Resolver de Zod con carga diferida: Zod y el esquema (~45 KB) se descargan recién
  * en la primera validación, no al cargar la página. Mejora LCP y TBT en mobile.
+ * Los mensajes de error salen del idioma de la página.
  */
-const lazyZodResolver: Resolver<ContactFormValues> = async (values, context, options) => {
-  const [{ zodResolver }, { contactSchema }] = await Promise.all([
-    import("@hookform/resolvers/zod"),
-    import("@/lib/contact-schema"),
-  ]);
-  return zodResolver(contactSchema)(values, context, options);
+function createLazyZodResolver(messages: ContactMessages): Resolver<ContactFormValues> {
+  return async (values, context, options) => {
+    const [{ zodResolver }, { createContactSchema }] = await Promise.all([
+      import("@hookform/resolvers/zod"),
+      import("@/lib/contact-schema"),
+    ]);
+    return zodResolver(createContactSchema(messages))(values, context, options);
+  };
+}
+
+type ContactoProps = {
+  contactSection: Dictionary["contactSection"];
+  hours: string;
+  honeypotLabel: string;
+  locale: Locale;
 };
 
 /**
@@ -31,10 +42,11 @@ const lazyZodResolver: Resolver<ContactFormValues> = async (values, context, opt
  * - Estados de carga, éxito y error anunciados con aria-live.
  * - Honeypot anti-spam invisible.
  */
-export function Contacto() {
+export function Contacto({ contactSection, hours, honeypotLabel, locale }: ContactoProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
   const f = contactSection.fields;
+  const resolver = useMemo(() => createLazyZodResolver(contactSection.messages), [contactSection.messages]);
 
   const {
     register,
@@ -43,7 +55,7 @@ export function Contacto() {
     setError,
     formState: { errors },
   } = useForm<ContactFormValues>({
-    resolver: lazyZodResolver,
+    resolver,
     mode: "onTouched",
     defaultValues: { nombre: "", whatsapp: "", email: "", sitio: "", mensaje: "", empresa_web: "" },
   });
@@ -52,7 +64,7 @@ export function Contacto() {
     setStatus("loading");
     setServerMessage("");
     try {
-      const result = await sendContact(values);
+      const result = await sendContact(values, locale);
       if (result.ok) {
         setStatus("success");
         reset();
@@ -93,7 +105,7 @@ export function Contacto() {
               WhatsApp {site.contact.phone}
             </ContactLink>
             <ContactLink href={site.contact.phoneHref} icon={<Phone size={18} />}>
-              {site.contact.hours}
+              {hours}
             </ContactLink>
           </ul>
         </div>
@@ -156,14 +168,14 @@ export function Contacto() {
 
                 {/* Honeypot: oculto para personas, visible para bots */}
                 <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                  <label htmlFor="empresa_web">No completar</label>
+                  <label htmlFor="empresa_web">{honeypotLabel}</label>
                   <input id="empresa_web" tabIndex={-1} autoComplete="off" {...register("empresa_web")} />
                 </div>
 
                 <div className="flex flex-col gap-5 md:col-span-2 md:flex-row md:items-center md:justify-between">
                   <p className="max-w-xs text-xs leading-relaxed text-malva">
                     {contactSection.privacy.before}{" "}
-                    <a href="/privacidad" className="underline underline-offset-2 hover:text-blanco-roto">
+                    <a href={contactSection.privacy.href} className="underline underline-offset-2 hover:text-blanco-roto">
                       {contactSection.privacy.link}
                     </a>
                     {contactSection.privacy.after}

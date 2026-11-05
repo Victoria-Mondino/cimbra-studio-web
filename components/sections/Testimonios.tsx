@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Quote } from "lucide-react";
-import { testimonials, testimonialsSection } from "@/content/site";
+import type { Dictionary } from "@/content/types";
 import { gsap, MQ, useGSAP } from "@/lib/gsap";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Card } from "@/components/ui/Card";
@@ -21,7 +21,13 @@ const initials = (name: string) =>
  * - Desktop: sección pinneada y las cards se desplazan en X ligadas al scroll vertical (scrub: 1).
  * - Mobile y reduced-motion: carrusel nativo swipeable con scroll-snap (sin pin).
  */
-export function Testimonios() {
+type TestimoniosProps = {
+  testimonialsSection: Dictionary["testimonialsSection"];
+  testimonials: Dictionary["testimonials"];
+  regionLabel: string;
+};
+
+export function Testimonios({ testimonialsSection, testimonials, regionLabel }: TestimoniosProps) {
   const root = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
@@ -106,7 +112,7 @@ export function Testimonios() {
           ref={scrollerRef}
           className="no-scrollbar snap-x snap-mandatory overflow-x-auto"
           role="region"
-          aria-label="Testimonios de clientes"
+          aria-label={regionLabel}
           tabIndex={0}
         >
           <ul

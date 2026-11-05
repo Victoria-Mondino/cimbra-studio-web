@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { media, processSection, processSteps } from "@/content/site";
+import { media } from "@/content/config";
+import type { Dictionary } from "@/content/types";
 import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Parallax } from "@/components/ui/Parallax";
@@ -14,7 +15,14 @@ import { Parallax } from "@/components/ui/Parallax";
  * La línea magenta se dibuja con el scroll (scaleY con scrub) y cada paso se "enciende" al alcanzarlo.
  * Sin JS o con reduced-motion la línea aparece completa.
  */
-export function Proceso() {
+type ProcesoProps = {
+  processSection: Dictionary["processSection"];
+  processSteps: Dictionary["processSteps"];
+  imageAlt: string;
+  labels: { step: string; deliverablesOf: string };
+};
+
+export function Proceso({ processSection, processSteps, imageAlt, labels }: ProcesoProps) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -78,7 +86,7 @@ export function Proceso() {
             <p className="max-w-md text-base leading-relaxed text-malva">{processSection.description}</p>
             {/* 👉 Imagen: reemplazar /public/img/proceso-niebla.webp */}
             <Parallax amount={10} className="hidden aspect-square w-full max-w-sm rounded-full border border-white/10 lg:block">
-              <Image src={media.proceso.src} alt={media.proceso.alt} fill sizes="384px" className="object-cover" />
+              <Image src={media.proceso.src} alt={imageAlt} fill sizes="384px" className="object-cover" />
             </Parallax>
           </div>
         </div>
@@ -100,11 +108,13 @@ export function Proceso() {
               <div className="flex flex-col gap-4 pt-1.5">
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-malva">{step.duration}</p>
                 <h3 className="text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-medium leading-[1.05] tracking-[-0.03em] text-blanco-roto">
-                  <span className="sr-only">Paso {step.number}: </span>
+                  <span className="sr-only">
+                    {labels.step} {step.number}:{" "}
+                  </span>
                   {step.title}
                 </h3>
                 <p className="max-w-lg text-base leading-relaxed text-malva">{step.description}</p>
-                <ul className="flex flex-wrap gap-2 pt-1" aria-label={`Entregables de ${step.title}`}>
+                <ul className="flex flex-wrap gap-2 pt-1" aria-label={`${labels.deliverablesOf} ${step.title}`}>
                   {step.deliverables.map((d) => (
                     <li
                       key={d}

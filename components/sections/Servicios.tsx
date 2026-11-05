@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { media, services, servicesSection } from "@/content/site";
+import type { LucideIcon } from "lucide-react";
+import { Database, Gauge, LayoutTemplate, MapPin, SearchCheck, ShoppingBag } from "lucide-react";
+import { media } from "@/content/config";
+import type { Dictionary } from "@/content/types";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,7 +14,18 @@ import { Parallax } from "@/components/ui/Parallax";
  * Sube por encima del hero (efecto cortina): por eso tiene z-index mayor y fondo sólido.
  * Las partes animadas son componentes cliente chicos (Reveal, Card, SectionTitle, Parallax).
  */
-export function Servicios() {
+/** Ícono de cada servicio según su id (el texto vive en /content) */
+const icons: Record<string, LucideIcon> = {
+  "desarrollo-wordpress": LayoutTemplate,
+  "sitios-dinamicos-jetengine": Database,
+  "tiendas-woocommerce": ShoppingBag,
+  "seo-tecnico": SearchCheck,
+  "seo-local": MapPin,
+  "velocidad-mantenimiento": Gauge,
+};
+
+export function Servicios({ t }: { t: Dictionary }) {
+  const { servicesSection, services, ui } = t;
   const titleId = `${servicesSection.id}-titulo`;
 
   return (
@@ -28,7 +42,7 @@ export function Servicios() {
 
             <Reveal as="ul" className="grid gap-4 sm:grid-cols-2 md:gap-5" y={60} stagger={0.1}>
               {services.map((service) => {
-                const Icon = service.icon;
+                const Icon = icons[service.id] ?? LayoutTemplate;
                 return (
                   <Card
                     as="li"
@@ -45,7 +59,7 @@ export function Servicios() {
                         <span className="text-sm tabular-nums text-malva">{service.number}</span>
                       </span>
                       {service.isNew && (
-                        <span className="rounded-full bg-magenta px-3 py-1 text-xs font-medium text-blanco-roto">Nuevo</span>
+                        <span className="rounded-full bg-magenta px-3 py-1 text-xs font-medium text-blanco-roto">{ui.newBadge}</span>
                       )}
                     </div>
                     <div className="relative z-[1] flex flex-col gap-3">
@@ -59,13 +73,13 @@ export function Servicios() {
           </div>
 
           {/* CTA lateral con render 3D */}
-          <aside aria-label="Pedí tu propuesta" className="lg:col-span-4">
+          <aside aria-label={ui.servicesAside} className="lg:col-span-4">
             <div className="flex flex-col gap-6 lg:sticky lg:top-28">
               <Parallax amount={10} className="aspect-[3/4] w-full rounded-[var(--radius-card)] border border-white/10">
                 {/* 👉 Render: reemplazar /public/img/servicios-escultura.webp */}
                 <Image
                   src={media.servicios.src}
-                  alt={media.servicios.alt}
+                  alt={t.mediaAlt.servicios}
                   fill
                   sizes="(min-width: 1024px) 30vw, 100vw"
                   className="object-cover"

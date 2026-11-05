@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
-import { headerCta, nav, site } from "@/content/site";
+import { site } from "@/content/config";
+import type { Dictionary } from "@/content/types";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -14,7 +15,14 @@ import { Logo } from "./Logo";
  * - Menú hamburguesa animado a pantalla completa en mobile (accesible: aria-expanded,
  *   Escape para cerrar, foco atrapado dentro del panel y devuelto al botón al cerrar).
  */
-export function Header() {
+type HeaderProps = {
+  nav: Dictionary["nav"];
+  headerCta: Dictionary["headerCta"];
+  homePath: string;
+  ui: Pick<Dictionary["ui"], "mainNav" | "mobileNav" | "openMenu" | "closeMenu" | "goHome">;
+};
+
+export function Header({ nav, headerCta, homePath, ui }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -128,12 +136,12 @@ export function Header() {
             scrolled ? "py-3" : "py-5 md:py-7",
           )}
         >
-          <a href="/" aria-label={`${site.name}, ir al inicio`} className="relative z-[60] text-blanco-roto">
+          <a href={homePath} aria-label={`${site.name}, ${ui.goHome}`} className="relative z-[60] text-blanco-roto">
             <Logo />
           </a>
 
           {/* Navegación desktop */}
-          <nav aria-label="Navegación principal" className="hidden lg:block">
+          <nav aria-label={ui.mainNav} className="hidden lg:block">
             <ul className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur-md">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -160,7 +168,7 @@ export function Header() {
               className="relative z-[60] grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 backdrop-blur-md lg:hidden"
               aria-expanded={open}
               aria-controls="menu-mobile"
-              aria-label={open ? "Cerrar menú" : "Abrir menú"}
+              aria-label={open ? ui.closeMenu : ui.openMenu}
               onClick={() => setOpen((v) => !v)}
             >
               <span aria-hidden="true" className="relative block h-3 w-5">
@@ -191,7 +199,7 @@ export function Header() {
         className="bg-ciruela-gradient grain invisible fixed inset-0 z-[55] flex flex-col overflow-y-auto px-6 pb-10 pt-28 lg:hidden"
         style={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
       >
-        <nav aria-label="Navegación mobile" className="relative z-[2] flex-1">
+        <nav aria-label={ui.mobileNav} className="relative z-[2] flex-1">
           <ul className="flex flex-col gap-2">
             {nav.map((item, i) => (
               <li key={item.href} className="overflow-hidden">

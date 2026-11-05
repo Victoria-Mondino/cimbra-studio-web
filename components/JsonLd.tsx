@@ -1,15 +1,18 @@
-import { faqs, services, site } from "@/content/site";
+import { media, site } from "@/content/config";
+import type { Dictionary } from "@/content/types";
 
 /**
- * Datos estructurados (schema.org) en JSON-LD con @graph:
+ * Datos estructurados (schema.org) en JSON-LD con @graph, en el idioma de la página:
  * Organization + ProfessionalService + WebSite + WebPage + Service (uno por servicio)
- * + FAQPage (generado desde /content/site.ts) + BreadcrumbList.
- * 👉 Revisá dominio, logo, teléfono y dirección antes de publicar.
+ * + FAQPage (generado desde /content/es.ts o /content/en.ts) + BreadcrumbList.
+ * La organización usa el mismo @id en los dos idiomas: Google entiende que es la misma.
  */
-export function JsonLd() {
+export function JsonLd({ t }: { t: Dictionary }) {
   const url = site.url;
+  const pageUrl = t.homePath === "/" ? url : `${url}${t.homePath}`;
   const orgId = `${url}/#organization`;
   const businessId = `${url}/#business`;
+  const servicesUrl = `${pageUrl}#servicios`;
 
   const graph = [
     {
@@ -22,14 +25,14 @@ export function JsonLd() {
       email: site.contact.email,
       telephone: site.contact.phone,
       foundingDate: String(site.foundingYear),
-      slogan: site.slogan,
+      slogan: t.slogan,
       sameAs: site.socials.map((s) => s.href),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
         email: site.contact.email,
         telephone: site.contact.phone,
-        availableLanguage: ["es"],
+        availableLanguage: ["es", "en"],
         areaServed: ["AR", "ES", "419"],
       },
     },
@@ -37,9 +40,9 @@ export function JsonLd() {
       "@type": "ProfessionalService",
       "@id": businessId,
       name: site.name,
-      description: site.seo.description,
-      url,
-      image: `${url}/opengraph-image`,
+      description: t.seo.description,
+      url: pageUrl,
+      image: `${url}${media.hero.poster}`,
       logo: `${url}/icon.svg`,
       email: site.contact.email,
       telephone: site.contact.phone,
@@ -51,54 +54,52 @@ export function JsonLd() {
         addressRegion: site.contact.region,
         addressCountry: site.contact.country,
       },
-      areaServed: [
-        { "@type": "Country", name: "Argentina" },
-        { "@type": "Place", name: "Latinoamérica" },
-        { "@type": "Country", name: "España" },
-      ],
-      knowsAbout: site.seo.keywords,
+      areaServed: t.areaServed.map((name) => ({ "@type": "Place", name })),
+      knowsAbout: t.seo.keywords,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Servicios de desarrollo web WordPress y SEO",
-        itemListElement: services.map((s) => ({
+        name: t.breadcrumb.services,
+        itemListElement: t.services.map((s) => ({
           "@type": "Offer",
-          itemOffered: { "@id": `${url}/#servicio-${s.id}` },
+          itemOffered: { "@id": `${pageUrl}#servicio-${s.id}` },
         })),
       },
     },
-    ...services.map((s) => ({
+    ...t.services.map((s) => ({
       "@type": "Service",
-      "@id": `${url}/#servicio-${s.id}`,
+      "@id": `${pageUrl}#servicio-${s.id}`,
       name: s.schemaName,
       serviceType: s.title,
       description: s.description,
       provider: { "@id": businessId },
-      areaServed: site.areaServed,
-      url: `${url}/#servicios`,
+      areaServed: t.areaServed,
+      inLanguage: t.lang,
+      url: servicesUrl,
     })),
     {
       "@type": "WebSite",
       "@id": `${url}/#website`,
       url,
       name: site.name,
-      inLanguage: site.lang,
+      inLanguage: ["es-AR", "en"],
       publisher: { "@id": orgId },
     },
     {
       "@type": "WebPage",
-      "@id": `${url}/#webpage`,
-      url,
-      name: site.seo.title,
-      description: site.seo.description,
-      inLanguage: site.lang,
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: t.seo.title,
+      description: t.seo.description,
+      inLanguage: t.lang,
       isPartOf: { "@id": `${url}/#website` },
       about: { "@id": businessId },
-      breadcrumb: { "@id": `${url}/#breadcrumb` },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     },
     {
       "@type": "FAQPage",
-      "@id": `${url}/#faq`,
-      mainEntity: faqs.map((f) => ({
+      "@id": `${pageUrl}#faq`,
+      inLanguage: t.lang,
+      mainEntity: t.faqs.map((f) => ({
         "@type": "Question",
         name: f.question,
         acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -106,15 +107,10 @@ export function JsonLd() {
     },
     {
       "@type": "BreadcrumbList",
-      "@id": `${url}/#breadcrumb`,
+      "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: url },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Desarrollo web WordPress y SEO",
-          item: `${url}/#servicios`,
-        },
+        { "@type": "ListItem", position: 1, name: t.breadcrumb.home, item: pageUrl },
+        { "@type": "ListItem", position: 2, name: t.breadcrumb.services, item: servicesUrl },
       ],
     },
   ];

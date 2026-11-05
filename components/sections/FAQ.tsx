@@ -1,4 +1,4 @@
-import { faqSection, faqs } from "@/content/site";
+import type { Dictionary } from "@/content/types";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button } from "@/components/ui/Button";
@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/Button";
  * PREGUNTAS FRECUENTES (Server Component)
  * Las mismas preguntas alimentan el schema FAQPage (ver JsonLd.tsx).
  */
-export function FAQ() {
+export function FAQ({ t }: { t: Dictionary }) {
+  const { faqSection, faqs } = t;
   const titleId = `${faqSection.id}-titulo`;
 
   return (

@@ -1,68 +1,123 @@
 /**
- * Textos legales base. 👉 Revisalos con tu asesor legal antes de publicar
+ * Textos legales base, en español e inglés.
+ * 👉 Revisalos con tu asesor legal antes de publicar
  * (Ley 25.326 de Protección de Datos Personales en Argentina y RGPD si atendés España).
  */
+import { site } from "./config";
+import type { Locale } from "./types";
+
+export type LegalKind = "privacy" | "cookies";
+
 export type LegalDoc = {
-  slug: "privacidad" | "cookies";
   title: string;
   description: string;
   updated: string;
   sections: ReadonlyArray<{ heading: string; body: ReadonlyArray<string> }>;
 };
 
-export const legalDocs: Record<LegalDoc["slug"], LegalDoc> = {
-  privacidad: {
-    slug: "privacidad",
-    title: "Política de privacidad",
-    description: "Cómo Cimbra Studio recopila, usa y protege los datos que nos dejás en este sitio.",
-    updated: "Octubre de 2026",
-    sections: [
-      {
-        heading: "Qué datos recopilamos",
-        body: [
-          "Cuando completás el formulario de contacto guardamos tu nombre, WhatsApp, email, la URL de tu sitio (si la compartís) y tu mensaje.",
-          "Solo usamos esos datos para responder tu consulta y, si avanzamos, para gestionar el proyecto.",
-        ],
-      },
-      {
-        heading: "Con quién los compartimos",
-        body: [
-          "No vendemos ni cedemos tus datos. Solo los procesan los servicios que usamos para recibir emails y alojar el sitio, con sus propias garantías de seguridad.",
-        ],
-      },
-      {
-        heading: "Tus derechos",
-        body: [
-          "Podés pedirnos acceso, rectificación o eliminación de tus datos en cualquier momento escribiendo a vicki.mondino@hotmail.com.",
-          "En Argentina, la Agencia de Acceso a la Información Pública es el órgano de control de la Ley 25.326.",
-        ],
-      },
-    ],
+const email = site.contact.email;
+
+export const legalDocs: Record<Locale, Record<LegalKind, LegalDoc>> = {
+  es: {
+    privacy: {
+      title: "Política de privacidad",
+      description: "Cómo Cimbra Studio recopila, usa y protege los datos que nos dejás en este sitio.",
+      updated: "Noviembre de 2026",
+      sections: [
+        {
+          heading: "Qué datos recopilamos",
+          body: [
+            "Cuando completás el formulario de contacto guardamos tu nombre, WhatsApp, email, la URL de tu sitio (si la compartís) y tu mensaje.",
+            "Solo usamos esos datos para responder tu consulta y, si avanzamos, para gestionar el proyecto.",
+          ],
+        },
+        {
+          heading: "Con quién los compartimos",
+          body: [
+            "No vendemos ni cedemos tus datos. Solo los procesan los servicios que usamos para recibir emails, alojar el sitio y medir visitas (Google Analytics), con sus propias garantías de seguridad.",
+          ],
+        },
+        {
+          heading: "Tus derechos",
+          body: [
+            `Podés pedirnos acceso, rectificación o eliminación de tus datos en cualquier momento escribiendo a ${email}.`,
+            "En Argentina, la Agencia de Acceso a la Información Pública es el órgano de control de la Ley 25.326.",
+          ],
+        },
+      ],
+    },
+    cookies: {
+      title: "Política de cookies",
+      description: "Qué cookies usa el sitio de Cimbra Studio y cómo podés gestionarlas.",
+      updated: "Noviembre de 2026",
+      sections: [
+        {
+          heading: "Qué son las cookies",
+          body: ["Son pequeños archivos que el navegador guarda para recordar información entre visitas."],
+        },
+        {
+          heading: "Qué cookies usamos",
+          body: [
+            "Este sitio no usa cookies de publicidad. Usamos Google Analytics, que guarda cookies analíticas para entender de forma agregada cómo se navega el sitio.",
+          ],
+        },
+        {
+          heading: "Cómo gestionarlas",
+          body: [
+            "Podés bloquear o borrar las cookies desde la configuración de tu navegador. El sitio va a seguir funcionando normalmente.",
+          ],
+        },
+      ],
+    },
   },
-  cookies: {
-    slug: "cookies",
-    title: "Política de cookies",
-    description: "Qué cookies usa el sitio de Cimbra Studio y cómo podés gestionarlas.",
-    updated: "Octubre de 2026",
-    sections: [
-      {
-        heading: "Qué son las cookies",
-        body: [
-          "Son pequeños archivos que el navegador guarda para recordar información entre visitas.",
-        ],
-      },
-      {
-        heading: "Qué cookies usamos",
-        body: [
-          "Este sitio no usa cookies propias de publicidad. Si activás herramientas de medición (por ejemplo, Google Analytics), se usan cookies analíticas para entender cómo se navega el sitio de forma agregada.",
-        ],
-      },
-      {
-        heading: "Cómo gestionarlas",
-        body: [
-          "Podés bloquear o borrar las cookies desde la configuración de tu navegador. El sitio va a seguir funcionando normalmente.",
-        ],
-      },
-    ],
+  en: {
+    privacy: {
+      title: "Privacy policy",
+      description: "How Cimbra Studio collects, uses and protects the information you share on this site.",
+      updated: "November 2026",
+      sections: [
+        {
+          heading: "What data we collect",
+          body: [
+            "When you fill out the contact form, we store your name, WhatsApp number, email, your website URL (if you share it) and your message.",
+            "We only use this information to reply to your inquiry and, if we work together, to manage the project.",
+          ],
+        },
+        {
+          heading: "Who we share it with",
+          body: [
+            "We never sell or hand over your data. It is only processed by the services we use to receive email, host the site and measure visits (Google Analytics), each with its own security safeguards.",
+          ],
+        },
+        {
+          heading: "Your rights",
+          body: [
+            `You can ask us to access, correct or delete your data at any time by writing to ${email}.`,
+            "In Argentina, the Agency for Access to Public Information oversees compliance with Law 25,326 on personal data protection.",
+          ],
+        },
+      ],
+    },
+    cookies: {
+      title: "Cookie policy",
+      description: "Which cookies the Cimbra Studio website uses and how you can manage them.",
+      updated: "November 2026",
+      sections: [
+        {
+          heading: "What cookies are",
+          body: ["Small files your browser stores to remember information between visits."],
+        },
+        {
+          heading: "Which cookies we use",
+          body: [
+            "This site uses no advertising cookies. We use Google Analytics, which sets analytics cookies to understand, in aggregate, how people browse the site.",
+          ],
+        },
+        {
+          heading: "How to manage them",
+          body: ["You can block or delete cookies in your browser settings. The site will keep working normally."],
+        },
+      ],
+    },
   },
 };

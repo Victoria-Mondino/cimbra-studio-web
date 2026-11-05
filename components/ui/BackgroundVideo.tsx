@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { MediaAsset } from "@/content/site";
+import type { MediaAsset } from "@/content/config";
 import { cn } from "@/lib/utils";
 
 type BackgroundVideoProps = {
@@ -16,7 +16,7 @@ type BackgroundVideoProps = {
  * - muted + playsInline + loop: autoplay permitido en mobile.
  * - Fuera del hero: preload="none" y se reproduce recién cuando entra en pantalla.
  * - Con reduced-motion: se queda en el poster (no se reproduce).
- * 👉 Los archivos se definen en /content/site.ts (media).
+ * 👉 Los archivos se definen en /content/config.ts (media).
  */
 export function BackgroundVideo({ media, className, priority = false }: BackgroundVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
