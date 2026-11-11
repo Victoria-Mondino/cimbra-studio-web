@@ -166,7 +166,7 @@ export const en: Dictionary = {
     id: "portfolio",
     eyebrow: "Portfolio",
     title: [{ text: "Projects that are already" }, { text: "live", accent: true }],
-    description: "Online stores, websites and booking systems we designed and built. Go ahead and try them.",
+    description: "Online stores, websites, booking systems and apps we designed and built. Go ahead and try them.",
     linkLabel: "Visit site",
   },
 
@@ -190,6 +190,26 @@ export const en: Dictionary = {
       url: "https://cabanas-altas-cumbres.vercel.app",
       image: "/img/portfolio/cabanas.webp",
       imageAlt: "Screenshot of the Cabañas Altas Cumbres website with snowy mountains in the background",
+    },
+    {
+      id: "hierro",
+      name: "Hierro",
+      category: "Restaurant · Website",
+      description:
+        "Website for a burger joint in Rosario: the burger builds itself as you scroll, plus a priced menu, reviews, location and online ordering.",
+      url: "https://hierro-web.vercel.app",
+      image: "/img/portfolio/hierro.webp",
+      imageAlt: "Screenshot of the Hierro website with a toasted burger bun and sauce pouring onto it",
+    },
+    {
+      id: "serena-ciudadana",
+      name: "Serena Ciudadana",
+      category: "Local government · Citizen app",
+      description:
+        "App for the residents of a town: live weather and alerts, ID sign-in, appointments, tax payments, service requests, neighborhood services and news.",
+      url: "https://serenaciudadana.vercel.app",
+      image: "/img/portfolio/serena.webp",
+      imageAlt: "Phone screenshot of the Serena Ciudadana app showing the weather and alerts for the town of Villa Serena",
     },
     {
       id: "bella-studio",

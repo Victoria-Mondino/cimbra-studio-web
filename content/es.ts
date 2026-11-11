@@ -181,7 +181,7 @@ export const es: Dictionary = {
     id: "portfolio",
     eyebrow: "Portfolio",
     title: [{ text: "Proyectos que ya están" }, { text: "online", accent: true }],
-    description: "Tiendas, sitios y sistemas de turnos que diseñamos y desarrollamos. Entrá y probalos.",
+    description: "Tiendas, sitios, sistemas de turnos y apps que diseñamos y desarrollamos. Entrá y probalos.",
     linkLabel: "Ver sitio",
   },
 
@@ -206,6 +206,26 @@ export const es: Dictionary = {
       url: "https://cabanas-altas-cumbres.vercel.app",
       image: "/img/portfolio/cabanas.webp",
       imageAlt: "Captura del sitio de Cabañas Altas Cumbres con montañas nevadas de fondo",
+    },
+    {
+      id: "hierro",
+      name: "Hierro",
+      category: "Gastronomía · Sitio web",
+      description:
+        "Sitio para una hamburguesería de Rosario: la hamburguesa se arma con el scroll, menú con precios, opiniones, ubicación y pedido online.",
+      url: "https://hierro-web.vercel.app",
+      image: "/img/portfolio/hierro.webp",
+      imageAlt: "Captura del sitio de Hierro con un pan de hamburguesa tostado y salsa cayendo",
+    },
+    {
+      id: "serena-ciudadana",
+      name: "Serena Ciudadana",
+      category: "Municipalidad · App ciudadana",
+      description:
+        "App para los vecinos de un municipio: clima y avisos en vivo, ingreso con DNI, turnos, deudas, reclamos, servicios por barrio y noticias.",
+      url: "https://serenaciudadana.vercel.app",
+      image: "/img/portfolio/serena.webp",
+      imageAlt: "Captura en celular de la app Serena Ciudadana con el clima y los avisos de la Municipalidad de Villa Serena",
     },
     {
       id: "bella-studio",
