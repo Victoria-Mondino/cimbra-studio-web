@@ -1,123 +1,64 @@
-import { media, site } from "@/content/config";
-import type { Dictionary } from "@/content/types";
+import { projects, shot, site } from "@/content/config";
+import type { Guide } from "@/content/guides";
+import type { ServicePage } from "@/content/services";
+import type { Dictionary, Faq } from "@/content/types";
 
-/**
- * Datos estructurados (schema.org) en JSON-LD con @graph, en el idioma de la página:
- * Organization + ProfessionalService + WebSite + WebPage + Service (uno por servicio)
- * + FAQPage (generado desde /content/es.ts o /content/en.ts) + BreadcrumbList.
- * La organización usa el mismo @id en los dos idiomas: Google entiende que es la misma.
- */
-export function JsonLd({ t }: { t: Dictionary }) {
-  const url = site.url;
-  const pageUrl = t.homePath === "/" ? url : `${url}${t.homePath}`;
-  const orgId = `${url}/#organization`;
-  const businessId = `${url}/#business`;
-  const servicesUrl = `${pageUrl}#servicios`;
+/** Datos estructurados (schema.org). Solo información verificable del negocio. */
+const id = `${site.url}/#negocio`;
+const areas = ["Argentina", "Latinoamérica"].map((name) => ({ "@type": "Place", name }));
 
-  const graph = [
-    {
-      "@type": "Organization",
-      "@id": orgId,
-      name: site.name,
-      legalName: site.legalName,
-      url,
-      logo: { "@type": "ImageObject", url: `${url}/icon.svg` },
-      email: site.contact.email,
-      telephone: site.contact.phone,
-      foundingDate: String(site.foundingYear),
-      slogan: t.slogan,
-      sameAs: site.socials.map((s) => s.href),
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        email: site.contact.email,
-        telephone: site.contact.phone,
-        availableLanguage: ["es", "en"],
-        areaServed: ["AR", "ES", "419"],
-      },
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": businessId,
-      name: site.name,
-      description: t.seo.description,
-      url: pageUrl,
-      image: `${url}${media.hero.poster}`,
-      logo: `${url}/icon.svg`,
-      email: site.contact.email,
-      telephone: site.contact.phone,
-      priceRange: "$$",
-      parentOrganization: { "@id": orgId },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.contact.city,
-        addressRegion: site.contact.region,
-        addressCountry: site.contact.country,
-      },
-      areaServed: t.areaServed.map((name) => ({ "@type": "Place", name })),
-      knowsAbout: t.seo.keywords,
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: t.breadcrumb.services,
-        itemListElement: t.services.map((s) => ({
-          "@type": "Offer",
-          itemOffered: { "@id": `${pageUrl}#servicio-${s.id}` },
-        })),
-      },
-    },
-    ...t.services.map((s) => ({
-      "@type": "Service",
-      "@id": `${pageUrl}#servicio-${s.id}`,
-      name: s.schemaName,
-      serviceType: s.title,
-      description: s.description,
-      provider: { "@id": businessId },
-      areaServed: t.areaServed,
-      inLanguage: t.lang,
-      url: servicesUrl,
-    })),
-    {
-      "@type": "WebSite",
-      "@id": `${url}/#website`,
-      url,
-      name: site.name,
-      inLanguage: ["es-AR", "en"],
-      publisher: { "@id": orgId },
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${pageUrl}#webpage`,
-      url: pageUrl,
-      name: t.seo.title,
-      description: t.seo.description,
-      inLanguage: t.lang,
-      isPartOf: { "@id": `${url}/#website` },
-      about: { "@id": businessId },
-      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${pageUrl}#faq`,
-      inLanguage: t.lang,
-      mainEntity: t.faqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: t.breadcrumb.home, item: pageUrl },
-        { "@type": "ListItem", position: 2, name: t.breadcrumb.services, item: servicesUrl },
-      ],
-    },
-  ];
+const business = (description: string) => ({
+  "@type": "ProfessionalService",
+  "@id": id,
+  name: site.name,
+  description,
+  url: site.url,
+  logo: `${site.url}/icon.svg`,
+  image: `${site.url}${shot("namy", "escritorio")}`,
+  email: site.email,
+  telephone: site.phone,
+  address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: site.country },
+  areaServed: areas,
+  ...(site.socials.length ? { sameAs: site.socials.map((s) => s.href) } : {}),
+});
 
-  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
-    // Evita que un "<" en el contenido cierre el <script>
-    .replace(/</g, "\\u003c");
+const faq = (items: ReadonlyArray<Faq>) => ({
+  "@type": "FAQPage",
+  mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});
 
+function Graph({ data }: { data: object[] }) {
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}
+
+export function HomeSchema({ t }: { t: Dictionary }) {
+  return (
+    <Graph data={[
+      business(t.seo.description),
+      { "@type": "WebSite", "@id": `${site.url}/#sitio`, url: site.url, name: site.name, inLanguage: ["es-AR", "en"], publisher: { "@id": id } },
+      { "@type": "ItemList", name: t.hero.workLabel, itemListElement: t.work.items.map((w, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "CreativeWork", name: projects[w.id].name, url: projects[w.id].url, description: w.text, creator: { "@id": id } } })) },
+      faq(t.faq.items),
+    ]} />
+  );
+}
+
+export function ServiceSchema({ s }: { s: ServicePage }) {
+  const url = `${site.url}/${s.slug}`;
+  return (
+    <Graph data={[
+      { "@type": "Service", "@id": `${url}#servicio`, name: s.name, description: s.seo.description, url, areaServed: areas, provider: { "@type": "ProfessionalService", "@id": id, name: site.name, url: site.url, telephone: site.phone } },
+      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: site.url }, { "@type": "ListItem", position: 2, name: s.name, item: url }] },
+      faq(s.faqs),
+    ]} />
+  );
+}
+
+export function ArticleSchema({ g }: { g: Guide }) {
+  const url = `${site.url}/guias/${g.slug}`;
+  const org = { "@type": "Organization", "@id": id, name: site.name, url: site.url };
+  return <Graph data={[
+    { "@type": "Article", headline: g.title, description: g.description, datePublished: g.date, dateModified: g.date, inLanguage: "es-AR", mainEntityOfPage: url, image: `${site.url}${shot("namy", "escritorio")}`, author: org, publisher: org },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: site.url }, { "@type": "ListItem", position: 2, name: "Guías", item: `${site.url}/guias` }, { "@type": "ListItem", position: 3, name: g.title, item: url }] },
+  ]} />;
 }

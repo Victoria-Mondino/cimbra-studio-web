@@ -1,233 +1,191 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useLenis } from "lenis/react";
-import { site } from "@/content/config";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import {
+  AppWindow, ArrowRight, ArrowRightLeft, CalendarCheck, ChevronDown, Gauge, LayoutDashboard, MapPin, Megaphone,
+  Menu, PackageSearch, PencilLine, RefreshCcw, Search, ShoppingBag, ShoppingCart, Sparkles, Wrench, X, type LucideIcon,
+} from "lucide-react";
+import { shot, site, whatsappUrl } from "@/content/config";
+import { menu, type IconName, type MenuGroup } from "@/content/menu";
 import type { Dictionary } from "@/content/types";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 
-/**
- * Header sticky:
- * - Fondo con blur y achique al scrollear.
- * - Menú hamburguesa animado a pantalla completa en mobile (accesible: aria-expanded,
- *   Escape para cerrar, foco atrapado dentro del panel y devuelto al botón al cerrar).
- */
-type HeaderProps = {
-  nav: Dictionary["nav"];
-  headerCta: Dictionary["headerCta"];
-  homePath: string;
-  ui: Pick<Dictionary["ui"], "mainNav" | "mobileNav" | "openMenu" | "closeMenu" | "goHome">;
+const icons: Record<IconName, LucideIcon> = {
+  tienda: ShoppingCart, landing: Megaphone, web: AppWindow, turnos: CalendarCheck, app: LayoutDashboard, woo: ShoppingBag, wp: PencilLine,
+  rediseno: RefreshCcw, google: Search, seo: PackageSearch, mapa: MapPin, ia: Sparkles, velocidad: Gauge, migrar: ArrowRightLeft, mantener: Wrench,
 };
 
-export function Header({ nav, headerCta, homePath, ui }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const tl = useRef<gsap.core.Timeline | null>(null);
-  const lenis = useLenis();
+function Icon({ name, className }: { name: IconName; className: string }) {
+  const I = icons[name];
+  return <span aria-hidden="true" className={`grid shrink-0 place-items-center ${className}`}><I size={21} strokeWidth={1.9} /></span>;
+}
 
-  // Achique al scrollear (listener pasivo + rAF, sin re-renders innecesarios)
-  useEffect(() => {
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setScrolled(window.scrollY > 40));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  // Timeline del menú mobile (se crea una vez y se reproduce / revierte)
-  useGSAP(
-    () => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      tl.current = gsap
-        .timeline({ paused: true, defaults: { ease: "expo.inOut" } })
-        .set(panelRef.current, { visibility: "visible" })
-        .fromTo(
-          panelRef.current,
-          { clipPath: "circle(0% at calc(100% - 40px) 40px)" },
-          { clipPath: "circle(150% at calc(100% - 40px) 40px)", duration: reduced ? 0 : 0.9 },
-        )
-        .from(
-          "[data-menu-item]",
-          { yPercent: 120, opacity: 0, duration: reduced ? 0 : 0.8, stagger: 0.06, ease: "expo.out" },
-          reduced ? 0 : "-=0.45",
-        );
-    },
-    { scope: panelRef },
+function Panel({ g }: { g: MenuGroup }) {
+  return (
+    <div className="p-6 xl:p-8">
+      <ul className={`grid gap-4 ${g.highlights.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+        {g.highlights.map((h) => (
+          <li key={h.slug}>
+            <a href={`/${h.slug}`} className="group flex h-full items-center gap-4 rounded-2xl bg-rosa p-4 xl:p-5">
+              <Icon name={h.icon} className="h-13 w-13 rounded-t-full bg-magenta pt-1 text-white" />
+              <span>
+                <span className="block text-sm font-semibold text-magenta">{h.tag}</span>
+                <span className="mt-0.5 block text-lg font-semibold leading-snug tracking-[-0.015em] group-hover:underline">{h.text}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-7 grid grid-cols-[1fr_15rem] gap-8 xl:grid-cols-[1fr_17rem]">
+        <div className={`grid gap-6 ${g.columns.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+          {g.columns.map((c) => (
+            <div key={c.title}>
+              <p className="border-b border-linea pb-3 font-semibold">{c.title}</p>
+              <ul className="mt-2">
+                {c.items.map((i) => (
+                  <li key={i.slug}>
+                    <a href={`/${i.slug}`} className="group -mx-2 flex gap-3 rounded-xl p-2.5 transition-colors hover:bg-rosa">
+                      <Icon name={i.icon} className="h-10 w-10 rounded-lg bg-rosa text-magenta transition-colors group-hover:bg-white" />
+                      <span><span className="block font-semibold leading-tight">{i.title}</span><span className="mt-1 block text-[0.95rem] leading-snug text-malva">{i.text}</span></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <ul className="flex flex-col gap-4 border-l border-linea pl-8">
+          {g.featured.map((f) => (
+            <li key={f.id}>
+              <a href={`/${f.slug}`} className="group block">
+                <span className="relative block aspect-[16/9] overflow-hidden rounded-xl border border-linea"><Image src={shot(f.id, "escritorio")} alt="" fill sizes="240px" className="object-cover object-top" /></span>
+                <span className="mt-2 flex items-center gap-1.5 font-semibold group-hover:text-magenta">{f.title} <ArrowRight size={16} aria-hidden="true" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
+}
 
-  const close = useCallback(() => setOpen(false), []);
+type Props = { locale: string; nav: Dictionary["nav"]; cta: string; waText: string; home: string; ui: Dictionary["ui"] };
 
-  // Solo reaccionamos a cambios reales de "open" (no al montar), para no pisar el stop() del Loader
-  const wasOpen = useRef(false);
+/** Encabezado. En español tiene el menú grande; en inglés, los links de la portada. */
+export function Header({ locale, nav, cta, waText, home, ui }: Props) {
+  const [mobile, setMobile] = useState(false);
+  const [active, setActive] = useState<number | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const burger = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const pathname = usePathname();
+  const mega = locale === "es";
+
+  useEffect(() => { setActive(null); setMobile(false); }, [pathname]);
+
   useEffect(() => {
-    const t = tl.current;
-    if (!t || open === wasOpen.current) return;
-    wasOpen.current = open;
-    if (open) {
-      t.timeScale(1).play();
-      lenis?.stop();
-      // Foco al primer link del panel
-      panelRef.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
-    } else {
-      t.timeScale(1.6).reverse();
-      lenis?.start();
-    }
-  }, [open, lenis]);
-
-  // Escape cierra y Tab queda atrapado dentro del panel
-  useEffect(() => {
-    if (!open) return;
+    if (active === null && !mobile) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-      if (e.key === "Tab" && panelRef.current) {
-        const focusables = [toggleRef.current, ...panelRef.current.querySelectorAll<HTMLElement>("a, button")].filter(
-          (el): el is HTMLElement => !!el,
-        );
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (!first || !last) return;
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+      if (e.key !== "Escape") return;
+      if (active !== null) root.current?.querySelector<HTMLElement>(`[data-grupo="${active}"]`)?.focus();
+      else burger.current?.focus();
+      setActive(null);
+      setMobile(false);
     };
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) { setActive(null); setMobile(false); } };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [active, mobile]);
 
-  // Si se agranda la pantalla a desktop con el menú abierto, lo cerramos
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const onChange = () => mq.matches && setOpen(false);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Con mouse se abre al pasar; con teclado o pantalla táctil, al tocar. Una pausa corta evita aperturas accidentales.
+  const hover = (i: number | null, wait: number) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setActive(i), wait);
+  };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div
-        className={cn(
-          "transition-[background-color,padding,border-color,backdrop-filter] duration-500 ease-[var(--ease-out-expo)]",
-          "border-b border-transparent",
-          scrolled && !open && "border-white/10 bg-negro/60 backdrop-blur-xl backdrop-saturate-150",
-        )}
-      >
-        <div
-          className={cn(
-            "container-x flex items-center justify-between gap-6 transition-[padding] duration-500 ease-[var(--ease-out-expo)]",
-            scrolled ? "py-3" : "py-5 md:py-7",
-          )}
-        >
-          <a href={homePath} aria-label={`${site.name}, ${ui.goHome}`} className="relative z-[60] text-blanco-roto">
-            <Logo />
-          </a>
-
-          {/* Navegación desktop */}
-          <nav aria-label={ui.mainNav} className="hidden lg:block">
-            <ul className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur-md">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="block rounded-full px-4 py-2 text-sm text-blanco-roto/80 transition-colors duration-300 hover:bg-white/10 hover:text-blanco-roto"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+    <>
+      {mega && (
+        <div className="hidden bg-tinta text-[0.95rem] text-white lg:block">
+          <div className="wrap flex h-10 items-center justify-between">
+            <span>{site.city}, {site.region}. Trabajamos con toda Latinoamérica</span>
+            <ul className="flex gap-7">
+              <li><a href="/#proceso" className="py-2 hover:underline">Cómo trabajamos</a></li>
+              <li><a href="/guias" className="py-2 hover:underline">Guías</a></li>
+              <li><a href="/#preguntas" className="py-2 hover:underline">Preguntas</a></li>
+              <li><a href={site.phoneHref} className="py-2 font-semibold hover:underline">{site.phone}</a></li>
+            </ul>
+          </div>
+        </div>
+      )}
+      <header ref={root} className="sticky top-0 z-40 border-b border-linea bg-white" onPointerLeave={hover(null, 220)}
+        onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setActive(null); }}>
+        <div className="wrap flex h-[4.75rem] items-center justify-between gap-4">
+          <a href={home} aria-label={site.name}><Logo /></a>
+          <nav aria-label={ui.nav} className="hidden lg:block">
+            <ul className="flex items-center gap-1 font-medium">
+              {mega ? (
+                <>
+                  {menu.map((g, i) => (
+                    <li key={g.label}>
+                      <button type="button" data-grupo={i} aria-expanded={active === i} aria-controls={`panel-${i}`}
+                        onPointerEnter={hover(i, active === null ? 120 : 60)}
+                        onClick={(e) => { clearTimeout(timer.current); setActive(active === i && e.detail === 0 ? null : active === i ? active : i); }}
+                        className={`flex h-[4.75rem] cursor-pointer items-center gap-1.5 px-4 ${active === i ? "text-magenta" : "hover:text-magenta"}`}>
+                        {g.label} <ChevronDown size={17} aria-hidden="true" className={`transition-transform ${active === i ? "rotate-180" : ""}`} />
+                      </button>
+                    </li>
+                  ))}
+                  <li><a href="/trabajos" onPointerEnter={hover(null, 60)} className="flex h-[4.75rem] items-center px-4 hover:text-magenta">Trabajos</a></li>
+                </>
+              ) : nav.map((l) => <li key={l.href}><a href={l.href} className="flex h-[4.75rem] items-center px-4 hover:text-magenta">{l.label}</a></li>)}
             </ul>
           </nav>
-
-          <div className="flex items-center gap-3">
-            <Button href={headerCta.href} size="sm" className="hidden sm:inline-flex">
-              {headerCta.label}
-            </Button>
-
-            {/* Botón hamburguesa (mobile y tablet) */}
-            <button
-              ref={toggleRef}
-              type="button"
-              className="relative z-[60] grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 backdrop-blur-md lg:hidden"
-              aria-expanded={open}
-              aria-controls="menu-mobile"
-              aria-label={open ? ui.closeMenu : ui.openMenu}
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span aria-hidden="true" className="relative block h-3 w-5">
-                <span
-                  className={cn(
-                    "absolute left-0 top-0 h-[1.5px] w-full bg-blanco-roto transition-transform duration-500 ease-[var(--ease-out-expo)]",
-                    open && "translate-y-[5.25px] rotate-45",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "absolute bottom-0 left-0 h-[1.5px] w-full bg-blanco-roto transition-transform duration-500 ease-[var(--ease-out-expo)]",
-                    open && "-translate-y-[5.25px] -rotate-45",
-                  )}
-                />
-              </span>
+          <div className="flex items-center gap-2">
+            <a href={whatsappUrl(waText)} target="_blank" rel="noopener noreferrer" className="btn btn-lleno !min-h-11 whitespace-nowrap !px-5 !py-2 text-[0.95rem] max-sm:!hidden">{cta}</a>
+            <button ref={burger} type="button" onClick={() => setMobile(!mobile)} aria-expanded={mobile} aria-controls="menu" aria-label={mobile ? ui.close : ui.menu} className="grid h-11 w-11 cursor-pointer place-items-center lg:hidden">
+              {mobile ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Menú mobile a pantalla completa */}
-      <div
-        id="menu-mobile"
-        ref={panelRef}
-        data-lenis-prevent
-        inert={!open}
-        className="bg-ciruela-gradient grain invisible fixed inset-0 z-[55] flex flex-col overflow-y-auto px-6 pb-10 pt-28 lg:hidden"
-        style={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
-      >
-        <nav aria-label={ui.mobileNav} className="relative z-[2] flex-1">
-          <ul className="flex flex-col gap-2">
-            {nav.map((item, i) => (
-              <li key={item.href} className="overflow-hidden">
-                <a
-                  data-menu-item
-                  href={item.href}
-                  onClick={close}
-                  className="flex items-baseline gap-4 py-1 text-[clamp(2.4rem,10vw,4rem)] font-medium leading-[1.05] tracking-[-0.03em] text-blanco-roto"
-                >
-                  <span className="text-sm font-normal text-malva">0{i + 1}</span>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div data-menu-item className="relative z-[2] mt-10 flex flex-col gap-6">
-          <Button href={headerCta.href} onClick={close} className="self-start">
-            {headerCta.label}
-          </Button>
-          <div className="flex flex-col gap-1 text-sm text-malva">
-            <a href={`mailto:${site.contact.email}`} className="text-blanco-roto">
-              {site.contact.email}
-            </a>
-            <a href={site.contact.phoneHref}>{site.contact.phone}</a>
+        {/* Paneles del menú grande. Los links están siempre en el HTML para que Google los siga. */}
+        {mega && menu.map((g, i) => (
+          <div key={g.label} id={`panel-${i}`} hidden={active !== i} onPointerEnter={hover(i, 0)} className="absolute inset-x-0 top-full max-lg:!hidden">
+            <div className="mx-auto max-h-[calc(100svh-6rem)] max-w-[1240px] overflow-y-auto overscroll-contain rounded-b-[1.75rem] border-t-[3px] border-magenta bg-white shadow-[0_30px_60px_-15px_rgba(30,15,26,0.35)]">
+              <Panel g={g} />
+            </div>
           </div>
-        </div>
-      </div>
-    </header>
+        ))}
+
+        <nav id="menu" hidden={!mobile} aria-label={ui.nav} className="absolute inset-x-0 top-full max-h-[calc(100svh-4.75rem)] overflow-y-auto overscroll-contain border-b border-linea bg-white pb-24 lg:!hidden">
+          <div className="wrap py-3">
+            {mega ? (
+              <>
+                {menu.map((g) => (
+                  <details key={g.label} name="menu-celular" className="border-b border-linea">
+                    <summary className="flex items-center justify-between py-4 text-xl font-semibold tracking-tight">{g.label} <ChevronDown aria-hidden="true" className="giro text-magenta transition-transform" /></summary>
+                    <ul className="pb-4">
+                      {g.columns.flatMap((c) => c.items).map((i) => (
+                        <li key={i.slug}><a href={`/${i.slug}`} className="flex items-center gap-3 py-2.5"><Icon name={i.icon} className="h-10 w-10 rounded-lg bg-rosa text-magenta" /><span><span className="block font-semibold leading-tight">{i.title}</span><span className="block text-[0.95rem] leading-snug text-malva">{i.text}</span></span></a></li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+                <a href="/trabajos" className="block border-b border-linea py-4 text-xl font-semibold tracking-tight">Trabajos</a>
+                <a href="/guias" className="block border-b border-linea py-4 text-xl font-semibold tracking-tight">Guías</a>
+                <a href="/#preguntas" onClick={() => setMobile(false)} className="block py-4 text-xl font-semibold tracking-tight">Preguntas</a>
+              </>
+            ) : nav.map((l) => <a key={l.href} href={l.href} onClick={() => setMobile(false)} className="block border-b border-linea py-4 text-xl font-semibold tracking-tight">{l.label}</a>)}
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }

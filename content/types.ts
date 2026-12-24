@@ -1,172 +1,44 @@
-/**
- * Tipos del contenido. Cada idioma (/content/es.ts y /content/en.ts)
- * tiene que completar exactamente esta forma: si falta un texto, TypeScript avisa.
- */
+import type { ProjectId } from "./config";
 
 export type Locale = "es" | "en";
-
-export type TitleSegment = { text: string; accent?: boolean };
-export type RichTitle = ReadonlyArray<TitleSegment>;
-
 export type Link = { label: string; href: string };
+export type Faq = { q: string; a: string };
 
-export type Service = {
-  /** También define el ícono (ver Servicios.tsx) y el @id del schema */
-  id: string;
-  number: string;
-  title: string;
-  description: string;
-  /** Nombre del servicio para el schema (más descriptivo que el título) */
-  schemaName: string;
-  isNew?: boolean;
-};
-
-export type PortfolioItem = {
-  id: string;
-  name: string;
-  category: string;
-  description: string;
-  url: string;
-  image: string;
-  imageAlt: string;
-};
-
-export type Testimonial = {
-  id: string;
-  quote: string;
-  name: string;
-  role: string;
-  company: string;
-  location: string;
-};
-
-export type Stat = { id: string; value: number; prefix?: string; suffix?: string; label: string };
-
-export type ProcessStep = {
-  id: string;
-  number: string;
-  title: string;
-  duration: string;
-  description: string;
-  deliverables: ReadonlyArray<string>;
-};
-
-export type Faq = { id: string; question: string; answer: string };
-
-/** Mensajes de validación del formulario (los usa Zod en el navegador y en el servidor) */
-export type ContactMessages = {
-  nombreMin: string;
-  nombreMax: string;
-  whatsapp: string;
-  email: string;
-  sitioMax: string;
-  sitio: string;
-  mensajeMin: string;
-  mensajeMax: string;
-  invalid: string;
-  sendError: string;
-  sent: string;
-};
-
+/** Textos de la portada. Cada idioma completa la misma forma: si falta algo, TypeScript avisa. */
 export type Dictionary = {
   locale: Locale;
-  /** Para <html lang> y hreflang */
   lang: string;
-  /** Para Open Graph (es_AR, en_US) */
   ogLocale: string;
-  /** Ruta de la home en este idioma ("/" o "/en") */
-  homePath: string;
-  /** Nombre del idioma en su propio idioma, para el selector */
-  languageName: string;
-  slogan: string;
-  seo: { title: string; description: string; keywords: ReadonlyArray<string> };
-  contactHours: string;
-  areaServed: ReadonlyArray<string>;
-  /** Formato de números (contadores) */
-  numberLocale: string;
-
-  nav: ReadonlyArray<Link>;
-  headerCta: Link;
-
+  home: string;
+  seo: { title: string; description: string };
   ui: {
-    skipLink: string;
-    mainNav: string;
-    mobileNav: string;
-    openMenu: string;
-    closeMenu: string;
-    goHome: string;
-    newTab: string;
-    social: string;
-    rights: string;
-    worksWith: string;
-    and: string;
-    country: string;
-    languageLabel: string;
-    projectsAvatars: string;
-    step: string;
-    deliverablesOf: string;
-    testimonialsRegion: string;
-    honeypot: string;
-    newBadge: string;
-    servicesAside: string;
-    legalEyebrow: string;
-    lastUpdated: string;
+    skip: string; menu: string; close: string; nav: string; language: string;
+    newTab: string; whatsapp: string; legal: string; updated: string; back: string;
   };
-
-  mediaAlt: { servicios: string; proceso: string };
-
-  hero: {
-    eyebrow: string;
-    title: RichTitle;
-    description: string;
-    primaryCta: Link;
-    secondaryCta: Link;
-    featuredProject: { label: string; name: string; detail: string; href: string };
-    socialProof: { value: string; label: string; avatars: ReadonlyArray<string> };
-    scrollHint: string;
+  nav: ReadonlyArray<Link>;
+  cta: string;
+  /** Mensaje que aparece escrito al abrir WhatsApp */
+  waText: string;
+  hero: { title: string; text: string; secondary: string; workLabel: string };
+  services: {
+    title: string;
+    text: string;
+    items: ReadonlyArray<{ title: string; text: string; href: string; more: string; project: ProjectId; bullets: ReadonlyArray<string> }>;
   };
-
-  servicesSection: { id: string; eyebrow: string; title: RichTitle; aside: { text: string; cta: Link } };
-  services: ReadonlyArray<Service>;
-
-  portfolioSection: { id: string; eyebrow: string; title: RichTitle; description: string; linkLabel: string };
-  portfolio: ReadonlyArray<PortfolioItem>;
-
-  testimonialsSection: { id: string; eyebrow: string; title: RichTitle; hint: string };
-  testimonials: ReadonlyArray<Testimonial>;
-
-  teamSection: { id: string; eyebrow: string; title: RichTitle; description: string; photoAlt: string };
-  stats: ReadonlyArray<Stat>;
-
-  processSection: { id: string; eyebrow: string; title: RichTitle; description: string };
-  processSteps: ReadonlyArray<ProcessStep>;
-
-  faqSection: { id: string; eyebrow: string; title: RichTitle; aside: { text: string; cta: Link } };
-  faqs: ReadonlyArray<Faq>;
-
-  contactSection: {
-    id: string;
-    eyebrow: string;
-    title: RichTitle;
-    description: string;
-    fields: Record<"nombre" | "whatsapp" | "email" | "sitio" | "mensaje", { label: string; placeholder: string }>;
-    submit: string;
-    submitting: string;
-    success: { title: string; text: string; again: string };
-    error: string;
-    privacy: { before: string; link: string; after: string; href: string };
-    messages: ContactMessages;
+  work: { title: string; text: string; visit: string; items: ReadonlyArray<{ id: ProjectId; kind: string; text: string; features: ReadonlyArray<string> }> };
+  /** El arco que se arma con el scroll: siete piezas y un cierre */
+  build: { title: string; text: string; steps: ReadonlyArray<{ title: string; text: string }> };
+  compare: { title: string; text: string; columns: ReadonlyArray<string>; rows: ReadonlyArray<{ label: string; cells: ReadonlyArray<string> }> };
+  trades: { title: string; text: string; items: ReadonlyArray<{ title: string; text: string }> };
+  countries: { title: string; text: string; items: ReadonlyArray<{ title: string; text: string }>; note: string };
+  search: { title: string; text: string; points: ReadonlyArray<{ title: string; text: string }>; note: string; link?: Link;
+    demo: { query: string; resultTitle: string; resultText: string; place: string; question: string; assistant: string; answer: string; source: string; note: string } };
+  process: { title: string; steps: ReadonlyArray<{ title: string; text: string }> };
+  faq: { title: string; items: ReadonlyArray<Faq> };
+  contact: {
+    title: string; text: string; name: string; need: string; options: ReadonlyArray<string>;
+    message: string; messageHint: string; submit: string; note: string; opened: string; retry: string; or: string;
+    greeting: string; needLine: string;
   };
-
-  footer: {
-    ctaTitle: string;
-    servicesTitle: string;
-    studioTitle: string;
-    faqLink: Link;
-    legal: ReadonlyArray<Link>;
-  };
-
-  notFound: { title: string; eyebrow: string; heading: RichTitle; text: string; cta: string };
-
-  breadcrumb: { home: string; services: string };
+  footer: { text: string; services: string; contact: string; legal: ReadonlyArray<Link> };
 };

@@ -1,283 +1,141 @@
 @import "tailwindcss";
 
-/* =========================================================
-   DESIGN TOKENS — Cimbra Studio
-   Se usan como clases de Tailwind: bg-ciruela, text-malva, etc.
-   ========================================================= */
 @theme {
-  /* Paleta de marca */
-  --color-negro: #000000;
-  --color-blanco-roto: #f7f7f7;
-  --color-malva: #9b8592; /* texto secundario sobre fondos oscuros (6,1:1 sobre negro) */
-  --color-malva-oscuro: #6b5a64; /* texto secundario sobre fondos claros (6:1 sobre #F7F7F7) */
-  --color-ciruela: #3a1530;
-  --color-ciruela-profundo: #1a0915;
-  --color-magenta: #a51052; /* acento y CTAs (7,5:1 con texto blanco) */
-  --color-magenta-claro: #e0357f; /* acento de texto sobre fondos oscuros (5:1 sobre negro) */
+  --color-tinta: #1e0f1a;      /* texto */
+  --color-malva: #6b5a64;      /* texto secundario */
+  --color-magenta: #a51052;    /* acento y botones */
+  --color-magenta-osc: #860b41;
+  --color-rosa: #f9eff4;       /* fondos suaves */
+  --color-linea: #e8dbe2;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
 
-  /* Tipografía (la variable la inyecta next/font en el layout) */
-  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  /* Tamaños fluidos para titulares */
-  --text-display: clamp(2.6rem, 1.3rem + 5.4vw, 7rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.03em;
-  --text-h2: clamp(2.3rem, 1.4rem + 3.8vw, 5.6rem);
-  --text-h2--line-height: 1.02;
-  --text-h2--letter-spacing: -0.03em;
-  --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
-  --text-h3--line-height: 1.15;
-  --text-h3--letter-spacing: -0.02em;
-  --text-metric: clamp(2.6rem, 1.8rem + 3vw, 5rem);
-  --text-metric--line-height: 1;
-  --text-metric--letter-spacing: -0.04em;
-
-  /* Radios */
-  --radius-card: 18px;
-
-  /* Easings tipo Webflow */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --text-hero: clamp(2.5rem, 1.6rem + 3.1vw, 4.4rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.04em;
+  --text-titulo: clamp(2rem, 1.35rem + 2.5vw, 3.5rem);
+  --text-titulo--line-height: 1.06;
+  --text-titulo--letter-spacing: -0.035em;
+  --text-sub: clamp(1.3rem, 1.15rem + 0.6vw, 1.7rem);
+  --text-sub--line-height: 1.2;
+  --text-sub--letter-spacing: -0.02em;
 }
 
-/* ===================== Base ===================== */
 @layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-negro);
-    color-scheme: dark;
-  }
-
-  body {
-    background-color: var(--color-negro);
-    color: var(--color-blanco-roto);
-    font-family: var(--font-sans);
-    font-weight: 400;
-    overflow-x: clip;
-  }
-
-  ::selection {
-    background-color: var(--color-magenta);
-    color: var(--color-blanco-roto);
-  }
-
-  /* Foco visible y consistente en toda la página */
-  :focus-visible {
-    outline: 2px solid var(--color-magenta-claro);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  /* Las secciones reciben foco al navegar desde el menú: sin contorno feo */
-  section:focus,
-  main:focus {
-    outline: none;
-  }
-
-  /* Botones y links con puntero coherente */
-  button:not(:disabled),
-  [role="button"] {
-    cursor: pointer;
-  }
-
-  /* Compensa el header fijo al saltar a un ancla sin JS */
-  [id] {
-    scroll-margin-top: 88px;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-font-smoothing: antialiased; }
+  body { background: #fff; color: var(--color-tinta); font-family: var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-magenta); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-magenta); outline-offset: 3px; border-radius: 6px; }
+  main:focus { outline: none; }
 }
 
-/* ============ Lenis (smooth scroll) ============ */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent],
-.lenis [data-lenis-prevent-wheel],
-.lenis [data-lenis-prevent-touch] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-/* ===================== Utilidades de marca ===================== */
 @layer components {
-  /* Contenedor con márgenes laterales consistentes */
-  .container-x {
-    width: 100%;
-    max-width: 1440px;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 0.6rem + 2.6vw, 3.5rem);
-  }
+  .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+  .seccion { padding-block: clamp(4.5rem, 3rem + 5vw, 8.5rem); }
 
-  /* Padding vertical entre secciones: 120–160px en desktop */
-  .section-y {
-    padding-block: clamp(5rem, 3rem + 6vw, 10rem);
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.25rem; padding: 0.7rem 1.6rem; border-radius: 999px;
+    font-weight: 600; cursor: pointer; transition: background-color 0.2s, border-color 0.2s;
   }
+  .btn-lleno { background: var(--color-magenta); color: #fff; }
+  .btn-lleno:hover { background: var(--color-magenta-osc); }
+  .btn-linea { border: 1.5px solid var(--color-linea); }
+  .btn-linea:hover { border-color: var(--color-tinta); }
 
-  /* Eyebrow (etiqueta pequeña sobre los títulos) */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 9999px;
-    background: var(--color-magenta-claro);
-  }
+  .subrayado { text-decoration: underline; text-decoration-color: var(--color-magenta); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .subrayado:hover { color: var(--color-magenta); }
 
-  /* Fondo ciruela con degradé para secciones oscuras */
-  .bg-ciruela-gradient {
-    background:
-      radial-gradient(120% 80% at 85% 0%, rgb(165 16 82 / 0.28) 0%, transparent 55%),
-      radial-gradient(90% 70% at 0% 100%, rgb(58 21 48 / 0.9) 0%, transparent 60%),
-      linear-gradient(180deg, #12050e 0%, #000 100%);
-  }
+  /* Un proyecto asomando adentro de un arco, como el logo (páginas de servicio) */
+  .arco { position: relative; display: block; overflow: hidden; border-radius: 999px 999px 0 0; }
+  .arco-pantalla { position: absolute; left: 11%; right: 11%; top: 24%; bottom: 0; overflow: hidden; border-radius: 1.1rem 1.1rem 0 0; box-shadow: 0 0 0 5px var(--color-tinta); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .arco:hover .arco-pantalla, .arco:focus-visible .arco-pantalla { transform: translateY(-5%); }
+  .arco:focus-visible { outline-offset: 4px; border-radius: 999px 999px 0 0; }
 
-  /* Grain / ruido sutil (SVG inline: cero requests) */
-  .grain {
-    position: relative;
-    isolation: isolate;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.09;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  /* Portada: trabajos reales saliendo de un arco */
+  .vidriera { position: relative; align-self: end; width: 100%; aspect-ratio: 1 / 0.98; }
+  .vidriera-arco { position: absolute; left: 14%; right: 4%; top: 3%; bottom: 0; border-radius: 999px 999px 0 0; background: var(--color-magenta); }
+  .marco { position: absolute; overflow: hidden; border-radius: 0.9rem; background: #fff; box-shadow: 0 0 0 5px var(--color-tinta), 0 24px 50px -12px rgba(30, 15, 26, 0.45); }
+  .marco-a { left: 34%; width: 62%; top: 16%; aspect-ratio: 16 / 10; }
+  .marco-b { left: -4%; width: 82%; top: 39%; aspect-ratio: 16 / 10; }
+  .marco-c { right: -1%; width: 27%; top: 45%; aspect-ratio: 9 / 18.5; border-radius: 1.4rem; }
+  @media (min-width: 1024px) { .marco-c { right: -4%; } }
+  @media (max-width: 1023px) { .vidriera { max-width: 38rem; margin-inline: auto; } .marco-b { left: 0; } .marco-c { right: 0; } }
 
-  /* Card con borde semitransparente, degradé sutil y brillo que sigue al mouse */
-  .card-glow {
-    position: relative;
-    border-radius: var(--radius-card);
-    border: 1px solid rgb(255 255 255 / 0.1);
-    background: linear-gradient(160deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.015) 60%);
-    --mx: 50%;
-    --my: 50%;
-    --glow-opacity: 0;
-  }
-  .card-glow--light {
-    border-color: rgb(0 0 0 / 0.08);
-    background: linear-gradient(160deg, #ffffff 0%, rgb(255 255 255 / 0.55) 100%);
-  }
-  /* Borde luminoso: máscara que deja ver solo el borde de 1px */
-  .card-glow::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
-    background: radial-gradient(
-      320px circle at var(--mx) var(--my),
-      rgb(224 53 127 / 0.95),
-      rgb(224 53 127 / 0.25) 40%,
-      transparent 70%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: var(--glow-opacity);
-    transition: opacity 0.4s var(--ease-out-expo);
-  }
-  /* Halo interior muy suave */
-  .card-glow::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(420px circle at var(--mx) var(--my), rgb(165 16 82 / 0.12), transparent 60%);
-    opacity: var(--glow-opacity);
-    transition: opacity 0.4s var(--ease-out-expo);
-  }
+  .pestanas { display: flex; flex-direction: column; }
+  @media (max-width: 1023px) { .pestanas { flex-direction: row; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding: 0.3rem 1.25rem; } .pestanas::-webkit-scrollbar { display: none; } }
 
-  /* Ocultar scrollbar en carruseles nativos (siguen siendo scrolleables) */
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] .mas { transform: rotate(45deg); }
+  details[open] > summary .giro { transform: rotate(180deg); }
+
+  .campo { width: 100%; border: 1.5px solid #a08f99; border-radius: 0.9rem; background: #fff; padding: 0.85rem 1rem; font-size: 1rem; }
+  .campo::placeholder { color: #7d6c76; }
+  .campo:focus { outline: 2px solid var(--color-magenta); outline-offset: 1px; border-color: var(--color-magenta); }
 }
 
-/* ===================== Loader =====================
-   - Sin JS: nunca se muestra (el contenido queda visible).
-   - Con prefers-reduced-motion: nunca se muestra.
-   - Failsafe: si algo falla, se oculta solo a los 4 s. */
-.loader {
-  display: none;
+/* Entrada única al cargar. El texto nunca se oculta. */
+@media (prefers-reduced-motion: no-preference) {
+  .arco, .marco, .vidriera-arco { animation: levantar 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .marco-a { animation-delay: 90ms; }
+  .marco-b { animation-delay: 180ms; }
+  .marco-c { animation-delay: 270ms; }
+  @keyframes levantar { from { translate: 0 30%; } }
 }
-html.js .loader {
-  display: flex;
-  animation: loader-failsafe 0s linear 4s forwards;
-}
-@keyframes loader-failsafe {
-  to {
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
-/* ===================== Acordeón =====================
-   Los paneles cerrados solo se ocultan si hay JS (sin JS se leen todas las respuestas) */
-html.js [data-acc-collapsed] {
-  height: 0;
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* ===================== Cursor custom ===================== */
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button {
-  cursor: none;
-}
-html.has-cursor input,
-html.has-cursor textarea {
-  cursor: text;
-}
-
-/* ===================== Movimiento reducido ===================== */
 @media (prefers-reduced-motion: reduce) {
-  html.js .loader {
-    display: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
-/* Indicador de scroll del hero */
-@keyframes scroll-hint {
-  0% {
-    transform: translateY(-100%);
+/* ============ Efectos de scroll (ver components/ui/ScrollFx.tsx) ============ */
+
+/* El arco que se arma. Sin animaciones: arco completo y la lista entera a la vista. */
+.obra { padding-block: clamp(4.5rem, 3rem + 5vw, 8.5rem); }
+.obra-arco { max-width: 35rem; }
+.obra-molde { display: none; }
+.obra-sitio { position: absolute; left: 21.4%; width: 57.2%; top: 25.6%; height: 71%; overflow: hidden; border-radius: 999px 999px 0 0; }
+.obra-pasos { display: grid; gap: 2rem; }
+@media (min-width: 1024px) { .obra-arco { grid-column: 2; grid-row: 1 / span 2; } }
+
+/* Trabajos: tarjetas que se apilan */
+.pila { display: grid; gap: 1.5rem; }
+.tarjeta { background: color-mix(in srgb, var(--color) 17%, #fff); }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .obra { --p: 0; height: 480vh; height: 480svh; padding: 0; }
+  .obra-escena { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-top: 4.75rem; overflow: clip; }
+  .obra-molde { display: block; opacity: calc(1 - (var(--p) * 8.4 - 7) * 3); transform: translateY(calc(max(0, var(--p) * 8.4 - 7) * 60px)); }
+  .piedra { --t: clamp(0, (var(--p) * 8.4 - var(--i)) * 1.6, 1); opacity: var(--t); transform: translate(calc((1 - var(--t)) * var(--dx)), calc((1 - var(--t)) * var(--dy))); }
+  .obra-sitio { clip-path: inset(calc((1 - clamp(0, (var(--p) * 8.4 - 7.1) * 2.2, 1)) * 100%) 0 0 0); }
+  .obra-pasos { gap: 0; }
+  .obra-pasos li { --n: calc(var(--p) * 8.4 - var(--i)); grid-area: 1 / 1; opacity: calc(min(var(--n) * 5 + 0.2, (1.02 - var(--n)) * 6)); transform: translateY(calc((0.5 - clamp(0, var(--n), 1)) * 24px)); }
+  .obra-pasos li:first-child { opacity: calc((1.02 - var(--n)) * 6); }
+  .obra-pasos li:last-child { opacity: calc(var(--n) * 5 + 0.2); }
+  @media (max-width: 1023px) { .obra-arco { max-width: min(21rem, 38svh); } .obra-pasos { min-height: 9.5rem; } }
+  @media (max-width: 1023px) and (max-height: 700px) { .obra-intro p { display: none; } }
+
+  @media (min-width: 900px) and (min-height: 680px) {
+    .pila { gap: 5rem; }
+    .pila > li { position: sticky; top: calc(6rem + var(--i) * 0.75rem); --p: 0; }
+    .tarjeta { transform: scale(calc(1 - var(--p) * 0.05)); transform-origin: top; }
   }
-  100% {
-    transform: translateY(200%);
-  }
+
+  /* Las pantallas de los arcos y los celulares se deslizan a distinta velocidad */
+  .portada .marco { transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--vel))); }
+  .marco-a { --vel: 60px; }
+  .marco-b { --vel: 190px; }
+  .marco-c { --vel: 360px; }
+  .flota { transform: translateY(calc((0.5 - var(--p, 0.5)) * 90px)); }
+
+  /* Línea del proceso que se dibuja */
+  .trazo { transform: scaleX(clamp(0, (var(--p, 1) * 5 - 0.8 - var(--i) * 0.45), 1)); transform-origin: left; }
+
+  [data-fx="in"] { transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--d, 0) * 70ms); }
+  .espera { opacity: 0; transform: translateY(2.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel-servicio { animation: cambiar 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes cambiar { from { opacity: 0.4; transform: translateX(1.25rem); } }
 }

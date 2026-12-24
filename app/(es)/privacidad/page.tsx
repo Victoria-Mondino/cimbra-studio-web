@@ -9,5 +9,5 @@ const doc = legalDocs.es.privacy;
 export const metadata = buildPageMetadata(t, "privacy", doc.title, doc.description);
 
 export default function Page() {
-  return <LegalPage doc={doc} labels={{ eyebrow: t.ui.legalEyebrow, lastUpdated: t.ui.lastUpdated }} />;
+  return <LegalPage doc={doc} updatedLabel={t.ui.updated} />;
 }

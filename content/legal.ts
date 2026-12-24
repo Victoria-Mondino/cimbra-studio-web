@@ -15,26 +15,26 @@ export type LegalDoc = {
   sections: ReadonlyArray<{ heading: string; body: ReadonlyArray<string> }>;
 };
 
-const email = site.contact.email;
+const email = site.email;
 
 export const legalDocs: Record<Locale, Record<LegalKind, LegalDoc>> = {
   es: {
     privacy: {
       title: "Política de privacidad",
       description: "Cómo Cimbra Studio recopila, usa y protege los datos que nos dejás en este sitio.",
-      updated: "Noviembre de 2026",
+      updated: "Diciembre de 2026",
       sections: [
         {
           heading: "Qué datos recopilamos",
           body: [
-            "Cuando completás el formulario de contacto guardamos tu nombre, WhatsApp, email, la URL de tu sitio (si la compartís) y tu mensaje.",
+            "El formulario de este sitio no guarda datos: arma un mensaje y lo abre en tu WhatsApp para que lo envíes vos. Recibimos lo que decidas mandarnos por WhatsApp, email o teléfono.",
             "Solo usamos esos datos para responder tu consulta y, si avanzamos, para gestionar el proyecto.",
           ],
         },
         {
           heading: "Con quién los compartimos",
           body: [
-            "No vendemos ni cedemos tus datos. Solo los procesan los servicios que usamos para recibir emails, alojar el sitio y medir visitas (Google Analytics), con sus propias garantías de seguridad.",
+            "No vendemos ni cedemos tus datos. Solo los procesan los servicios que usamos para comunicarnos (WhatsApp y email), alojar el sitio y medir visitas (Google Analytics), según sus propias políticas.",
           ],
         },
         {
@@ -49,7 +49,7 @@ export const legalDocs: Record<Locale, Record<LegalKind, LegalDoc>> = {
     cookies: {
       title: "Política de cookies",
       description: "Qué cookies usa el sitio de Cimbra Studio y cómo podés gestionarlas.",
-      updated: "Noviembre de 2026",
+      updated: "Diciembre de 2026",
       sections: [
         {
           heading: "Qué son las cookies",
@@ -74,19 +74,19 @@ export const legalDocs: Record<Locale, Record<LegalKind, LegalDoc>> = {
     privacy: {
       title: "Privacy policy",
       description: "How Cimbra Studio collects, uses and protects the information you share on this site.",
-      updated: "November 2026",
+      updated: "December 2026",
       sections: [
         {
           heading: "What data we collect",
           body: [
-            "When you fill out the contact form, we store your name, WhatsApp number, email, your website URL (if you share it) and your message.",
+            "The form on this site stores nothing: it writes a message and opens it in your WhatsApp for you to send. We receive whatever you choose to send us by WhatsApp, email or phone.",
             "We only use this information to reply to your inquiry and, if we work together, to manage the project.",
           ],
         },
         {
           heading: "Who we share it with",
           body: [
-            "We never sell or hand over your data. It is only processed by the services we use to receive email, host the site and measure visits (Google Analytics), each with its own security safeguards.",
+            "We never sell or hand over your data. It is only processed by the services we use to communicate (WhatsApp and email), host the site and measure visits (Google Analytics), under their own policies.",
           ],
         },
         {
@@ -101,7 +101,7 @@ export const legalDocs: Record<Locale, Record<LegalKind, LegalDoc>> = {
     cookies: {
       title: "Cookie policy",
       description: "Which cookies the Cimbra Studio website uses and how you can manage them.",
-      updated: "November 2026",
+      updated: "December 2026",
       sections: [
         {
           heading: "What cookies are",

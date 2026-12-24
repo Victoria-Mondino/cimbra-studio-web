@@ -1,491 +1,182 @@
-/**
- * ==========================================================
- *  TEXTOS EN ESPAÑOL — Cimbra Studio  (versión en /)
- * ==========================================================
- * Editá este archivo para cambiar copys, servicios, portfolio,
- * testimonios o preguntas frecuentes sin tocar los componentes.
- * La versión en inglés está en /content/en.ts y tiene la misma forma.
- *
- * Títulos con acento: arrays de segmentos; los que tienen `accent: true` van en magenta.
- *
- * Slogan — 3 opciones propuestas:
- *  1. "Construimos sitios WordPress que Google encuentra."   ← elegida
- *  2. "Tu WordPress, bien construido y arriba en Google."
- *  3. "Estructura sólida. Posiciones que se sostienen."
- */
-
+/** Textos de la portada en español ("/"). La versión en inglés está en en.ts. */
 import type { Dictionary } from "./types";
 
 export const es: Dictionary = {
   locale: "es",
   lang: "es-AR",
   ogLocale: "es_AR",
-  homePath: "/",
-  languageName: "Español",
-  numberLocale: "es-AR",
-  slogan: "Construimos sitios WordPress que Google encuentra.",
+  home: "/",
   seo: {
-    // ≤ 60 caracteres
-    title: "Desarrollo web WordPress y SEO | Cimbra Studio",
-    // ≤ 155 caracteres
+    title: "Diseño de tiendas online y páginas web | Cimbra Studio",
     description:
-      "Agencia de desarrollo web WordPress y SEO técnico. Sitios rápidos con Elementor, tiendas WooCommerce y posicionamiento web que genera consultas.",
-    keywords: [
-      "desarrollo web WordPress",
-      "agencia SEO",
-      "posicionamiento web",
-      "diseño web con Elementor",
-      "tienda WooCommerce",
-      "SEO técnico",
-      "SEO local",
-      "optimización de velocidad WordPress",
-    ],
+      "Creamos tiendas online, landing pages, páginas web y sistemas de turnos para negocios de Argentina y Latinoamérica. Pedí tu presupuesto por WhatsApp.",
   },
-  contactHours: "Lunes a viernes de 9 a 18 h (ART)",
-  areaServed: ["Argentina", "Latinoamérica", "España"],
-
+  ui: {
+    skip: "Saltar al contenido", menu: "Abrir menú", close: "Cerrar menú", nav: "Principal", language: "Idioma",
+    newTab: "(se abre en una pestaña nueva)", whatsapp: "Escribir por WhatsApp", legal: "Legales",
+    updated: "Última actualización", back: "Inicio",
+  },
   nav: [
     { label: "Servicios", href: "/#servicios" },
-    { label: "Portfolio", href: "/#portfolio" },
-    { label: "Proceso", href: "/#proceso" },
-    { label: "Nosotros", href: "/#equipo" },
-    { label: "Contacto", href: "/#contacto" },
+    { label: "Trabajos", href: "/#trabajos" },
+    { label: "Google e IA", href: "/#google" },
+    { label: "Preguntas", href: "/#preguntas" },
   ],
-  headerCta: { label: "Pedí tu auditoría", href: "/#contacto" },
-
-  ui: {
-    skipLink: "Saltar al contenido",
-    mainNav: "Navegación principal",
-    mobileNav: "Navegación mobile",
-    openMenu: "Abrir menú",
-    closeMenu: "Cerrar menú",
-    goHome: "ir al inicio",
-    newTab: "(se abre en una pestaña nueva)",
-    social: "Redes",
-    rights: "Desarrollo web WordPress y SEO.",
-    worksWith: "Trabajamos con",
-    and: "y",
-    country: "Argentina",
-    languageLabel: "Idioma",
-    projectsAvatars: "Algunos de nuestros proyectos",
-    step: "Paso",
-    deliverablesOf: "Entregables de",
-    testimonialsRegion: "Testimonios de clientes",
-    honeypot: "No completar",
-    newBadge: "Nuevo",
-    servicesAside: "Pedí tu propuesta",
-    legalEyebrow: "Legales",
-    lastUpdated: "Última actualización",
-  },
-
-  mediaAlt: {
-    servicios: "Escultura de piezas oscuras apiladas sobre un paisaje verde, símbolo de una estructura sólida",
-    proceso: "Persona frente a una puerta de luz entre la niebla, el camino de la auditoría al resultado",
-  },
-
+  cta: "Pedir presupuesto",
+  waText: "¡Hola! Vi la web de Cimbra Studio y quiero pedir un presupuesto.",
   hero: {
-    eyebrow: "Agencia de desarrollo web WordPress y SEO",
-    // Único H1 de la página, con la keyword principal
-    title: [
-      { text: "Desarrollo web en" },
-      { text: "WordPress", accent: true },
-      { text: "y SEO para que tu negocio aparezca en" },
-      { text: "Google", accent: true },
+    title: "Diseño de tiendas online y páginas web que venden",
+    text: "Creamos el sitio que tu negocio necesita para mostrar, cobrar y recibir consultas. Trabajamos a distancia con Argentina y toda Latinoamérica.",
+    secondary: "Ver trabajos",
+    workLabel: "Proyectos que hicimos",
+  },
+  services: {
+    title: "¿Qué necesita tu negocio?",
+    text: "Contanos qué querés lograr y te decimos qué conviene. Si con una página alcanza, no te vamos a vender una tienda.",
+    items: [
+      { title: "Tienda online", text: "Para vender todos los días, sin depender de responder mensajes. Catálogo, carrito, pagos y envíos.", href: "/tiendas-online", more: "Ver tiendas online", project: "namy", bullets: ["Catálogo con filtros y buscador", "Pagos y envíos de tu país", "Panel para cargar productos y ver pedidos", "Fichas preparadas para Google"] },
+      { title: "Landing page", text: "Para una campaña, un producto o un servicio. Una sola página con un objetivo: que te compren o te escriban.", href: "/landing-pages", more: "Ver landing pages", project: "hierro", bullets: ["Una promesa clara en la primera pantalla", "Un solo botón que se repite", "Medición de visitas y consultas", "Pensada para anuncios"] },
+      { title: "Página web", text: "Para que te encuentren, entiendan qué hacés y confíen en vos antes de llamarte.", href: "/paginas-web", more: "Ver páginas web", project: "cabanas", bullets: ["Una sección por cada servicio", "Fotos, mapa y contacto directo", "En WordPress o a medida", "Más de un idioma si lo necesitás"] },
+      { title: "Sistema de turnos", text: "Para que tus clientes reserven solos, desde el celular y a cualquier hora.", href: "/sistemas-de-turnos", more: "Ver sistemas de turnos", project: "belleza", bullets: ["Servicios con duración y precio", "Solo se ven los horarios libres", "Agenda para cada profesional", "Sin descargar ninguna aplicación"] },
+      { title: "Google e inteligencia artificial", text: "Para aparecer cuando alguien busca lo que vendés en Google, ChatGPT o Gemini.", href: "/posicionamiento-google-ia", more: "Ver posicionamiento", project: "serena", bullets: ["Revisión técnica del sitio", "Páginas según lo que busca tu cliente", "Perfil de Negocio y Google Maps", "Contenido que la IA puede leer y citar"] },
     ],
-    description:
-      "Diseñamos y desarrollamos sitios WordPress rápidos, fáciles de editar y pensados para posicionar. Construimos la estructura, la optimizamos y la sostenemos arriba en Google con resultados que se miden.",
-    primaryCta: { label: "Pedí tu auditoría gratis", href: "/#contacto" },
-    secondaryCta: { label: "Ver portfolio", href: "/#portfolio" },
-    featuredProject: {
-      label: "Proyecto destacado",
-      name: "Ñamy",
-      detail: "Tienda online · Ver portfolio",
-      href: "/#portfolio",
-    },
-    socialProof: {
-      value: "+40",
-      label: "sitios WordPress publicados",
-      // Iniciales de proyectos del portfolio para los avatares
-      avatars: ["Ñ", "AC", "BS", "CA"],
-    },
-    scrollHint: "Deslizá",
   },
-
-  servicesSection: {
-    id: "servicios",
-    eyebrow: "Servicios",
-    title: [
-      { text: "Todo lo que tu" },
-      { text: "WordPress", accent: true },
-      { text: "necesita para" },
-      { text: "posicionar", accent: true },
+  work: {
+    title: "Entrá y probalos",
+    text: "Están publicados. Abrilos desde el celular, recorré el catálogo, probá sacar un turno.",
+    visit: "Abrir",
+    items: [
+      { id: "namy", kind: "Tienda online", text: "Alimento para mascotas. El desafío: que encontrar el producto justo sea fácil y dé ganas de comprarlo.", features: ["Catálogo con filtros y orden", "Carrito siempre a la vista", "Promociones y código de descuento"] },
+      { id: "cabanas", kind: "Página web", text: "Complejo de cabañas en las sierras. Las fotos venden, así que ocupan toda la pantalla.", features: ["Ficha de cada cabaña con capacidad", "Galería del lugar y mapa", "Actividades cercanas para planear el viaje"] },
+      { id: "hierro", kind: "Landing page", text: "Hamburguesería. En vez de contar cómo es el producto, la página lo arma adelante tuyo.", features: ["Hamburguesa que se arma al bajar", "Menú con precios y acompañamientos", "Botón de pedido siempre visible"] },
+      { id: "serena", kind: "Aplicación, versión demo", text: "Municipio. Muchos trámites distintos, ordenados para que cualquier vecino los encuentre.", features: ["Turnos, deudas y reclamos", "Clima, avisos y noticias", "Servicios de cada barrio"] },
+      { id: "belleza", kind: "Sistema de turnos", text: "Estudio de belleza. Se usa con una mano, desde el celular, entre una cosa y otra.", features: ["Servicios por categoría", "Duración y precio a la vista", "Reserva sin descargar nada"] },
+      { id: "clinica", kind: "Sistema de turnos", text: "Clínica odontológica. Dos botones: sacar un turno o consultar el que ya tenés.", features: ["Reserva online", "Consulta del turno ya sacado", "Acceso separado para el consultorio"] },
     ],
-    aside: {
-      text: "Un mismo equipo diseña, desarrolla y posiciona. Sin intermediarios ni sitios lindos que nadie encuentra.",
-      cta: { label: "Contanos tu proyecto", href: "/#contacto" },
-    },
   },
-
-  services: [
-    {
-      id: "desarrollo-wordpress",
-      number: "01",
-      title: "Desarrollo web a medida en WordPress",
-      description: "Diseño web con Elementor, código limpio y un panel que vas a poder editar sin depender de nadie.",
-      schemaName: "Desarrollo web a medida en WordPress y Elementor",
-    },
-    {
-      id: "sitios-dinamicos-jetengine",
-      number: "02",
-      title: "Sitios dinámicos con JetEngine",
-      description:
-        "Catálogos, directorios e inmobiliarias con filtros, campos personalizados y contenido que se actualiza solo.",
-      schemaName: "Sitios dinámicos en WordPress con JetEngine",
-      isNew: true,
-    },
-    {
-      id: "tiendas-woocommerce",
-      number: "03",
-      title: "Tiendas online con WooCommerce",
-      description:
-        "Tu tienda WooCommerce rápida, con pagos y envíos locales, y fichas de producto preparadas para vender desde Google.",
-      schemaName: "Desarrollo de tiendas online con WooCommerce",
-    },
-    {
-      id: "seo-tecnico",
-      number: "04",
-      title: "SEO técnico y auditorías",
-      description:
-        "Rastreo, indexación, arquitectura y datos estructurados. Detectamos qué frena tu posicionamiento web y lo resolvemos.",
-      schemaName: "SEO técnico y auditorías SEO",
-    },
-    {
-      id: "seo-local",
-      number: "05",
-      title: "SEO local y Google Business Profile",
-      description:
-        "Aparecé en el mapa cuando te buscan cerca: perfil optimizado, reseñas y páginas locales que convierten.",
-      schemaName: "SEO local y optimización de Google Business Profile",
-    },
-    {
-      id: "velocidad-mantenimiento",
-      number: "06",
-      title: "Velocidad, mantenimiento y migraciones",
-      description:
-        "Optimización de velocidad WordPress, Core Web Vitals, seguridad y migraciones sin perder posiciones.",
-      schemaName: "Optimización de velocidad WordPress, mantenimiento, seguridad y migraciones",
-    },
-  ],
-
-  portfolioSection: {
-    id: "portfolio",
-    eyebrow: "Portfolio",
-    title: [{ text: "Proyectos que ya están" }, { text: "online", accent: true }],
-    description: "Tiendas, sitios, sistemas de turnos y apps que diseñamos y desarrollamos. Entrá y probalos.",
-    linkLabel: "Ver sitio",
+  build: {
+    title: "Un sitio se construye pieza por pieza",
+    text: "Una cimbra es el molde que sostiene un arco mientras se arma. Si falta una piedra, se cae. Con tu sitio pasa lo mismo.",
+    steps: [
+      { title: "Dominio y alojamiento", text: "Tu dirección en internet, a tu nombre, y un lugar seguro donde vive el sitio." },
+      { title: "Un objetivo claro", text: "Que compren, que reserven o que escriban. Se decide antes de dibujar la primera pantalla." },
+      { title: "Diseño para el celular", text: "Empezamos por la pantalla chica, que es desde donde entra la mayoría." },
+      { title: "Textos que se entienden", text: "Qué hacés, para quién, cuánto cuesta y qué pasa después de tocar el botón." },
+      { title: "Pagos, turnos y contacto", text: "Mercado Pago, WhatsApp, envíos o reservas. Lo que tu cliente necesita para avanzar." },
+      { title: "Velocidad", text: "Fotos livianas y código limpio, para que abra rápido incluso con mala señal." },
+      { title: "Google e inteligencia artificial", text: "Páginas y datos ordenados para que te encuentren y te entiendan. Es la piedra que cierra el arco." },
+      { title: "Y se sostiene solo", text: "Sacamos el molde: queda publicado, medido y en tus manos." },
+    ],
   },
-
-  // Proyectos reales y publicados. Las imágenes son capturas en /public/img/portfolio.
-  portfolio: [
-    {
-      id: "namy",
-      name: "Ñamy",
-      category: "Tienda online",
-      description:
-        "E-commerce de alimento natural para mascotas: catálogo con filtros por edad, carrito, promociones y una identidad cálida que invita a comprar.",
-      url: "https://namy-ecommerce.vercel.app",
-      image: "/img/portfolio/namy.webp",
-      imageAlt: "Captura de la tienda online Ñamy con un bulldog francés en la portada",
-    },
-    {
-      id: "cabanas-altas-cumbres",
-      name: "Cabañas Altas Cumbres",
-      category: "Turismo · Sitio web",
-      description:
-        "Sitio para un complejo de cabañas en las Sierras de Córdoba: fotos a pantalla completa, ficha de cada cabaña, galería, ubicación y actividades.",
-      url: "https://cabanas-altas-cumbres.vercel.app",
-      image: "/img/portfolio/cabanas.webp",
-      imageAlt: "Captura del sitio de Cabañas Altas Cumbres con montañas nevadas de fondo",
-    },
-    {
-      id: "hierro",
-      name: "Hierro",
-      category: "Gastronomía · Sitio web",
-      description:
-        "Sitio para una hamburguesería de Rosario: la hamburguesa se arma con el scroll, menú con precios, opiniones, ubicación y pedido online.",
-      url: "https://hierro-web.vercel.app",
-      image: "/img/portfolio/hierro.webp",
-      imageAlt: "Captura del sitio de Hierro con un pan de hamburguesa tostado y salsa cayendo",
-    },
-    {
-      id: "serena-ciudadana",
-      name: "Serena Ciudadana",
-      category: "Municipalidad · App ciudadana",
-      description:
-        "App para los vecinos de un municipio: clima y avisos en vivo, ingreso con DNI, turnos, deudas, reclamos, servicios por barrio y noticias.",
-      url: "https://serenaciudadana.vercel.app",
-      image: "/img/portfolio/serena.webp",
-      imageAlt: "Captura en celular de la app Serena Ciudadana con el clima y los avisos de la Municipalidad de Villa Serena",
-    },
-    {
-      id: "bella-studio",
-      name: "Bella Studio",
-      category: "Sistema de turnos",
-      description:
-        "App de reservas para un estudio de belleza: cada clienta elige el servicio, ve duración y precio, y saca turno desde el celular.",
-      url: "https://turnos-belleza.vercel.app",
-      image: "/img/portfolio/belleza.webp",
-      imageAlt: "Captura en celular del sistema de reservas de Bella Studio con servicios de pestañas",
-    },
-    {
-      id: "clinica-aurora",
-      name: "Clínica Dental Aurora",
-      category: "Sistema de turnos",
-      description:
-        "Turnos online para una clínica odontológica: reservar en menos de un minuto, consultar el turno ya sacado y acceso privado para la clínica.",
-      url: "https://clinica-dental-turnos.vercel.app",
-      image: "/img/portfolio/clinica.webp",
-      imageAlt: "Captura en celular de la pantalla de turnos de Clínica Dental Aurora",
-    },
-  ],
-
-  testimonialsSection: {
-    id: "testimonios",
-    eyebrow: "Testimonios",
-    title: [{ text: "Lo que dicen nuestros" }, { text: "clientes", accent: true }],
-    hint: "Seguí bajando para ver más",
+  compare: {
+    title: "Landing, página web o tienda",
+    text: "Las tres sirven, pero para cosas distintas. Esta tabla te orienta; si dudás, preguntanos.",
+    columns: ["Landing page", "Página web", "Tienda online"],
+    rows: [
+      { label: "Sirve para", cells: ["Una campaña, un lanzamiento o un solo servicio", "Mostrar todo tu negocio y dar confianza", "Vender productos y cobrar online"] },
+      { label: "Qué hace el visitante", cells: ["Te escribe, se anota o compra una cosa", "Conoce, compara y te contacta", "Elige, paga y espera el envío"] },
+      { label: "Tamaño", cells: ["Una página", "Varias páginas o secciones", "Una página por categoría y producto"] },
+      { label: "De dónde llega la gente", cells: ["Anuncios, redes y mensajes", "Google y recomendaciones", "Google, redes y clientes que vuelven"] },
+      { label: "Qué mantenés vos", cells: ["Casi nada", "Textos y fotos cada tanto", "Productos, precios, stock y pedidos"] },
+    ],
   },
-
-  // 👉 REEMPLAZAR: testimonios reales con permiso de tus clientes
-  testimonials: [
-    {
-      id: "t1",
-      quote:
-        "Antes nos llegaban consultas solo por recomendación. Con el sitio nuevo y el trabajo de SEO, hoy Google es nuestro principal canal de clientes.",
-      name: "Mariana López",
-      role: "Directora comercial",
-      company: "Inmobiliaria Norte",
-      location: "Córdoba",
-    },
-    {
-      id: "t2",
-      quote:
-        "Nuestro WordPress tardaba una eternidad en cargar. Lo dejaron volando y sin tocar el diseño que tanto nos gustaba.",
-      name: "Dr. Javier Ferreyra",
-      role: "Socio fundador",
-      company: "Odontología Sur",
-      location: "Rosario",
-    },
-    {
-      id: "t3",
-      quote:
-        "La tienda WooCommerce quedó impecable y la podemos manejar nosotros. Las ventas orgánicas crecieron mes a mes.",
-      name: "Lucía Benítez",
-      role: "Dueña",
-      company: "Vinoteca Andes",
-      location: "Mendoza",
-    },
-    {
-      id: "t4",
-      quote:
-        "Teníamos pánico de migrar y perder lo que habíamos ganado en Google. No perdimos ni una posición y el sitio es otro.",
-      name: "Pablo Rivas",
-      role: "Socio director",
-      company: "Estudio Contable Rivas",
-      location: "Madrid",
-    },
-    {
-      id: "t5",
-      quote:
-        "Explican todo claro, sin humo. Cada mes sabemos qué se hizo y qué resultados trajo. Eso no lo habíamos tenido nunca.",
-      name: "Carolina Méndez",
-      role: "Responsable de marketing",
-      company: "Veterinaria Patitas",
-      location: "La Plata",
-    },
-    {
-      id: "t6",
-      quote:
-        "Nos armaron un directorio con JetEngine que actualizamos en minutos. Lo que antes era una planilla hoy posiciona solo.",
-      name: "Tomás Aguirre",
-      role: "Coordinador",
-      company: "Red de Oficios del Sur",
-      location: "Bahía Blanca",
-    },
-  ],
-
-  teamSection: {
-    id: "equipo",
-    eyebrow: "Nosotros",
-    title: [{ text: "El equipo detrás de los" }, { text: "resultados", accent: true }],
-    description:
-      "Somos desarrolladores WordPress, especialistas en SEO técnico y diseñadores que trabajan en la misma mesa. Como la cimbra que sostiene una obra mientras se construye, acompañamos cada sitio hasta que se sostiene solo arriba en Google.",
-    photoAlt: "Persona caminando junto a cintas de luz de colores en una sala gris",
+  trades: {
+    title: "Pensado para lo que vendés",
+    text: "Cada rubro tiene una duda que frena la compra. Resolverla es lo primero que diseñamos.",
+    items: [
+      { title: "Ropa y calzado", text: "Talles claros, fotos de cada variante y cambios explicados antes de pagar." },
+      { title: "Gastronomía", text: "Menú que se lee en el celular, horarios, zona de envío y pedido en pocos toques." },
+      { title: "Salud y consultorios", text: "Profesionales, obras sociales, ubicación y turno sin llamar por teléfono." },
+      { title: "Belleza y bienestar", text: "Servicios con precio y duración, trabajos anteriores y agenda abierta." },
+      { title: "Cabañas y hoteles", text: "Fotos reales, capacidad, qué incluye, cómo llegar y consulta de fechas." },
+      { title: "Inmobiliarias", text: "Propiedades con filtros por zona, tipo y precio, y contacto desde cada ficha." },
+      { title: "Venta por mayor", text: "Lista de precios, mínimos de compra y pedidos que el cliente arma solo." },
+      { title: "Cursos y profesionales", text: "Qué vas a aprender o resolver, con quién, cuándo empieza y cómo anotarse." },
+    ],
   },
-
-  stats: [
-    { id: "anios", value: 8, prefix: "+", label: "años de experiencia en WordPress" },
-    { id: "sitios", value: 40, prefix: "+", label: "sitios WordPress entregados" },
-    { id: "keywords", value: 320, prefix: "+", label: "keywords en el top 3 de Google" },
-    { id: "pagespeed", value: 94, suffix: "/100", label: "puntaje promedio en PageSpeed" },
-  ],
-
-  processSection: {
-    id: "proceso",
-    eyebrow: "Proceso",
-    title: [{ text: "Un método" }, { text: "claro", accent: true }, { text: "de la auditoría al top 3" }],
-    description:
-      "Cuatro etapas, entregables concretos y reportes que se entienden. Siempre sabés en qué estamos y por qué.",
+  countries: {
+    title: "Tu cliente paga como está acostumbrado",
+    text: "En cada país se paga distinto. Si vendés afuera, la tienda tiene que ofrecer lo que la gente ya usa.",
+    items: [
+      { title: "Argentina", text: "Mercado Pago, transferencia y cuotas con tarjeta" },
+      { title: "Uruguay", text: "Tarjetas, Mercado Pago, Abitab y RedPagos" },
+      { title: "Chile", text: "Webpay, transferencia y Mercado Pago" },
+      { title: "México", text: "Tarjetas, OXXO, SPEI y Mercado Pago" },
+      { title: "Colombia", text: "PSE, Nequi, tarjetas y efectivo" },
+      { title: "Perú", text: "Yape, Plin, tarjetas y PagoEfectivo" },
+    ],
+    note: "Cuáles podemos conectar depende de tu cuenta, de tu país y de la comisión de cada medio. Lo revisamos antes del presupuesto.",
   },
-
-  processSteps: [
-    {
-      id: "auditoria",
-      number: "01",
-      title: "Auditoría",
-      duration: "Semana 1",
-      description:
-        "Analizamos tu sitio actual, tu competencia y cómo te buscan tus clientes. Detectamos errores técnicos y oportunidades rápidas.",
-      deliverables: ["Informe SEO técnico", "Análisis de palabras clave", "Diagnóstico de velocidad"],
+  search: {
+    title: "Que te encuentren en Google y también en la IA",
+    text: "Cada vez más gente le pregunta a ChatGPT o a Gemini antes de comprar. Para aparecer ahí hace falta lo mismo que para Google: páginas claras, rápidas y con información de verdad.",
+    points: [
+      { title: "Una página por cada cosa que vendés", text: "Con las palabras que usa tu cliente, no las de tu rubro." },
+      { title: "Un sitio que carga rápido", text: "Pensado primero para el celular y con datos móviles." },
+      { title: "Información ordenada para máquinas", text: "Datos estructurados que explican qué hacés, dónde y cómo contactarte." },
+      { title: "Tu negocio en el mapa", text: "Perfil de Google con horarios, fotos y reseñas de clientes." },
+    ],
+    note: "Nadie puede garantizarte el primer puesto, y desconfiá de quien lo haga. Sí podemos hacer bien todo lo que depende del sitio y mostrarte cómo evoluciona.",
+    demo: {
+      query: "tortas para celíacos en rosario",
+      resultTitle: "Tortas sin gluten en Rosario | Tu negocio",
+      resultText: "Tortas sin TACC por encargo. Sabores, precios, zona de envío y con cuánta anticipación pedir.",
+      place: "Centro, Rosario. Abierto hasta las 19",
+      question: "¿Quién hace tortas para celíacos en Rosario y las envía?",
+      assistant: "Respuesta de una IA",
+      answer: "Tu negocio hace tortas sin TACC por encargo en Rosario y envía al centro y a zona norte. Conviene pedir con 48 horas de anticipación.",
+      source: "Fuente",
+      note: "Ejemplo ilustrativo con un negocio imaginario.",
     },
-    {
-      id: "estrategia",
-      number: "02",
-      title: "Estrategia",
-      duration: "Semana 2",
-      description:
-        "Definimos la arquitectura del sitio, las páginas que tienen que existir y los objetivos medibles de tráfico y consultas.",
-      deliverables: ["Mapa del sitio", "Plan de contenidos", "Objetivos y KPIs"],
-    },
-    {
-      id: "desarrollo",
-      number: "03",
-      title: "Desarrollo en WordPress",
-      duration: "Semanas 3 a 6",
-      description:
-        "Diseñamos y desarrollamos en WordPress con Elementor o JetEngine, con foco en velocidad, accesibilidad y SEO desde la base.",
-      deliverables: ["Diseño UI", "Sitio en staging", "Capacitación para editarlo"],
-    },
-    {
-      id: "seo-medicion",
-      number: "04",
-      title: "SEO y medición",
-      duration: "Mes a mes",
-      description:
-        "Publicamos, configuramos Search Console y Analytics, y trabajamos el posicionamiento con reportes mensuales claros.",
-      deliverables: ["Reporte mensual", "Seguimiento de posiciones", "Mejoras continuas"],
-    },
-  ],
-
-  faqSection: {
-    id: "faq",
-    eyebrow: "Preguntas frecuentes",
-    title: [{ text: "Lo que siempre nos" }, { text: "preguntan", accent: true }],
-    aside: {
-      text: "¿Tenés otra duda? Escribinos y te respondemos en el día.",
-      cta: { label: "Hablemos", href: "/#contacto" },
-    },
+    link: { label: "Cómo trabajamos el posicionamiento", href: "/posicionamiento-google-ia" },
   },
-
-  faqs: [
-    {
-      id: "faq-tiempo-seo",
-      question: "¿Cuánto tarda el SEO en dar resultados?",
-      answer:
-        "Las mejoras técnicas suelen notarse entre las 4 y 8 semanas. El crecimiento sostenido de tráfico orgánico se ve, en general, entre los 3 y 6 meses, según la competencia de tu rubro y el estado inicial del sitio. Desde el primer mes te mostramos avances concretos en un reporte.",
-    },
-    {
-      id: "faq-elementor-lento",
-      question: "¿Elementor hace lento mi sitio?",
-      answer:
-        "No, si está bien construido. La lentitud suele venir de plantillas pesadas, demasiados plugins o imágenes sin optimizar. Trabajamos con Elementor de forma liviana, con caché, carga diferida y buenas prácticas para que pase los Core Web Vitals.",
-    },
-    {
-      id: "faq-migracion",
-      question: "¿Me migran el sitio sin perder posiciones?",
-      answer:
-        "Sí. Hacemos un inventario de todas tus URLs, armamos el mapa de redirecciones 301, cuidamos títulos, contenidos y datos estructurados, y monitoreamos Search Console durante las semanas siguientes a la migración.",
-    },
-    {
-      id: "faq-editar",
-      question: "¿Puedo editar mi web yo mismo?",
-      answer:
-        "Sí. Te entregamos el sitio con un panel simple y una capacitación grabada para que puedas cambiar textos, imágenes, productos o propiedades sin depender de nosotros.",
-    },
-    {
-      id: "faq-mantenimiento",
-      question: "¿Incluye mantenimiento?",
-      answer:
-        "Ofrecemos planes mensuales de mantenimiento con actualizaciones, copias de seguridad, monitoreo de seguridad y velocidad, y horas para cambios. Los primeros 30 días después de publicar están incluidos en todos los proyectos.",
-    },
-    {
-      id: "faq-sitios-existentes",
-      question: "¿Trabajan con sitios que ya existen?",
-      answer:
-        "Sí. Muchas veces no hace falta rehacer todo: auditamos tu WordPress actual y priorizamos las mejoras de SEO técnico, velocidad y contenido que más impacto tienen.",
-    },
-  ],
-
-  contactSection: {
-    id: "contacto",
-    eyebrow: "Contacto",
-    title: [{ text: "Contanos sobre tu" }, { text: "proyecto", accent: true }],
-    description:
-      "Completá el formulario y en menos de 24 horas hábiles te contactamos para coordinar una auditoría gratis de tu sitio.",
-    fields: {
-      nombre: { label: "Nombre y apellido", placeholder: "¿Cómo te llamás?" },
-      whatsapp: { label: "WhatsApp", placeholder: "+54 9 11 5555 0000" },
-      email: { label: "Email", placeholder: "vos@tuempresa.com" },
-      sitio: { label: "URL de tu sitio actual (opcional)", placeholder: "tusitio.com" },
-      mensaje: { label: "Mensaje", placeholder: "Contanos qué necesitás y qué objetivos tenés" },
-    },
-    submit: "Enviar consulta",
-    submitting: "Enviando…",
-    success: {
-      title: "¡Gracias! Recibimos tu consulta.",
-      text: "Te vamos a escribir en menos de 24 horas hábiles. Mientras tanto, revisá tu email.",
-      again: "Enviar otra consulta",
-    },
-    error: "No pudimos enviar tu consulta. Probá de nuevo o escribinos directo por email.",
-    privacy: {
-      before: "Al enviar aceptás nuestra",
-      link: "política de privacidad",
-      after: ". No compartimos tus datos con nadie.",
-      href: "/privacidad",
-    },
-    messages: {
-      nombreMin: "Contanos tu nombre (mínimo 2 letras).",
-      nombreMax: "El nombre es demasiado largo.",
-      whatsapp: "Ingresá un WhatsApp válido, por ejemplo +54 9 11 5555 0000.",
-      email: "Ingresá un email válido, por ejemplo vos@tuempresa.com.",
-      sitioMax: "La URL es demasiado larga.",
-      sitio: "Ingresá una URL válida, por ejemplo tusitio.com.",
-      mensajeMin: "Contanos un poco más (mínimo 10 caracteres).",
-      mensajeMax: "El mensaje no puede superar los 2000 caracteres.",
-      invalid: "Revisá los campos marcados.",
-      sendError: "No pudimos enviar tu consulta. Probá de nuevo en unos minutos.",
-      sent: "Consulta enviada.",
-    },
+  process: {
+    title: "Cómo lo hacemos",
+    steps: [
+      { title: "Hablamos", text: "Nos contás por WhatsApp qué vendés, a quién y qué necesitás resolver." },
+      { title: "Recibís un presupuesto", text: "Por escrito, con lo que incluye, el plazo y el precio. Antes de empezar sabés todo." },
+      { title: "Lo ves mientras se hace", text: "Te pasamos un link para mirar el avance y pedir cambios." },
+      { title: "Lo publicamos", text: "Con tu dominio, conectado a Google y con una explicación para que lo manejes." },
+    ],
   },
-
+  faq: {
+    title: "Preguntas antes de empezar",
+    items: [
+      { q: "¿Cuánto cuesta una tienda online o una página web?", a: "Depende de la cantidad de productos o secciones, de los medios de pago y envío, y de si ya tenés fotos y textos. Contanos tu caso por WhatsApp y te pasamos un presupuesto por escrito, sin compromiso." },
+      { q: "¿Trabajan con clientes de otros países?", a: "Sí. Estamos en Ceres, Santa Fe, y trabajamos a distancia con negocios de Argentina y del resto de Latinoamérica. Todo se coordina por WhatsApp o videollamada." },
+      { q: "¿Puedo cobrar con Mercado Pago?", a: "Sí. Una tienda puede cobrar con Mercado Pago, transferencia o el medio que funcione en tu país. Lo definimos según dónde están tus clientes." },
+      { q: "¿Usan WordPress o programan a medida?", a: "Las dos cosas. WordPress con WooCommerce conviene cuando querés administrar todo con un panel conocido. A medida conviene cuando buscás más velocidad o algo que una plantilla no resuelve. Te explicamos la diferencia para tu caso." },
+      { q: "¿Voy a poder cambiar precios, textos y fotos?", a: "Si tu proyecto lo necesita, lo hacemos con un panel para que lo edites, y te mostramos cómo usarlo." },
+      { q: "¿Cuánto tarda en estar listo?", a: "Depende del tamaño y de lo rápido que tengamos textos, fotos y tus respuestas. El plazo va escrito en el presupuesto, así lo sabés antes de empezar." },
+      { q: "¿Qué tengo que tener preparado?", a: "Con saber qué vendés y a quién ya podemos hablar. Después vamos a necesitar tu logo si lo tenés, fotos, precios y datos de contacto. Si algo falta, te decimos cómo resolverlo." },
+      { q: "¿De quién es el sitio cuando se termina?", a: "Tuyo. El dominio va a tu nombre y te quedás con los accesos." },
+      { q: "¿Y después de publicarlo?", a: "Podés manejarlo por tu cuenta o pedirnos cambios y mantenimiento. No es obligatorio seguir con nosotros." },
+      { q: "¿Me garantizan salir primero en Google?", a: "No, y nadie puede hacerlo: el orden lo decide Google. Lo que hacemos es dejar el sitio en condiciones de competir: contenido útil, velocidad, estructura y datos correctos." },
+    ],
+  },
+  contact: {
+    title: "Contanos qué necesitás",
+    text: "Completá esto y se abre WhatsApp con el mensaje ya escrito. Lo revisás y lo mandás.",
+    name: "Tu nombre",
+    need: "¿Qué necesitás?",
+    options: ["Tienda online", "Landing page", "Página web", "Sistema de turnos", "Aparecer en Google", "No sé todavía"],
+    message: "Contanos un poco más",
+    messageHint: "Qué vendés, en qué país estás, si ya tenés un sitio…",
+    submit: "Seguir en WhatsApp",
+    note: "No guardamos lo que escribís acá: va directo a tu WhatsApp.",
+    opened: "Se abrió WhatsApp con tu mensaje. Falta que lo envíes.",
+    retry: "Abrir de nuevo",
+    or: "También podés escribir a",
+    greeting: "¡Hola! Soy",
+    needLine: "Necesito:",
+  },
   footer: {
-    ctaTitle: "¿Hablamos de tu próximo sitio?",
-    servicesTitle: "Servicios",
-    studioTitle: "Estudio",
-    faqLink: { label: "Preguntas frecuentes", href: "/#faq" },
+    text: "Tiendas online, landing pages, páginas web y sistemas de turnos para Argentina y Latinoamérica.",
+    services: "Servicios",
+    contact: "Contacto",
     legal: [
-      { label: "Política de privacidad", href: "/privacidad" },
+      { label: "Privacidad", href: "/privacidad" },
       { label: "Cookies", href: "/cookies" },
     ],
   },
-
-  notFound: {
-    title: "Página no encontrada",
-    eyebrow: "Error 404",
-    heading: [{ text: "Esta página no está" }, { text: "en obra", accent: true }],
-    text: "Puede que el link esté roto o que la página se haya movido.",
-    cta: "Volver al inicio",
-  },
-
-  breadcrumb: { home: "Inicio", services: "Desarrollo web WordPress y SEO" },
 };
