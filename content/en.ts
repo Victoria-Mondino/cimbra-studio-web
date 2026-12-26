@@ -51,7 +51,7 @@ export const en: Dictionary = {
       { id: "hierro", kind: "Landing page", text: "Burger joint. Instead of describing the product, the page builds it in front of you.", features: ["Burger that assembles as you scroll", "Menu with prices and sides", "Order button always visible"] },
       { id: "serena", kind: "App, demo version", text: "Town government. Many different procedures, arranged so any resident can find them.", features: ["Appointments, payments and requests", "Weather, alerts and news", "Services by neighborhood"] },
       { id: "belleza", kind: "Booking system", text: "Beauty studio. Made for one hand, on a phone, between other things.", features: ["Services by category", "Length and price up front", "Nothing to download"] },
-      { id: "clinica", kind: "Booking system", text: "Dental clinic. Two buttons: book an appointment or look up yours.", features: ["Online booking", "Appointment lookup", "Separate staff access"] },
+      { id: "clinica", kind: "Booking system", text: "Dental clinic. The next free times for each professional show up as soon as you arrive.", features: ["Free times in view, booked with one tap", "Treatments with their length", "Appointment lookup"] },
     ],
   },
   build: {

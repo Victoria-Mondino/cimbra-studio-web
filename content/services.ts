@@ -191,7 +191,7 @@ const mainServices: ReadonlyArray<ServicePage> = [
     h1: "Sistema de turnos online para que tus clientes reserven solos",
     intro: "Eligen el servicio, ven los horarios libres y confirman desde el celular, incluso cuando estás atendiendo o durmiendo.",
     wa: "¡Hola! Quiero un presupuesto para un sistema de turnos.",
-    project: { id: "clinica", text: "Clínica Dental Aurora: reservar, consultar un turno ya sacado y acceso para el consultorio." },
+    project: { id: "clinica", text: "Clínica Dental Aurora: los próximos horarios libres de cada profesional se ven al entrar y se reservan con un toque." },
     signs: {
       title: "Te conviene si…",
       items: [

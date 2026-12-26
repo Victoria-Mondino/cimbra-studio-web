@@ -5,7 +5,7 @@ import { projects, shot, type ProjectId } from "@/content/config";
 import type { Dictionary } from "@/content/types";
 
 /** Proyectos pensados para usarse en el celular: se muestran así */
-const phoneFirst = new Set<ProjectId>(["belleza", "clinica"]);
+const phoneFirst = new Set<ProjectId>(["belleza"]);
 
 /** Tarjetas de proyectos que se apilan con el scroll. */
 export function Works({ t, limit, heading: Heading = "h3" }: { t: Dictionary; limit?: number; heading?: "h2" | "h3" }) {

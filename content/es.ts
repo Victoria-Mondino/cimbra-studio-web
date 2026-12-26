@@ -51,7 +51,7 @@ export const es: Dictionary = {
       { id: "hierro", kind: "Landing page", text: "Hamburguesería. En vez de contar cómo es el producto, la página lo arma adelante tuyo.", features: ["Hamburguesa que se arma al bajar", "Menú con precios y acompañamientos", "Botón de pedido siempre visible"] },
       { id: "serena", kind: "Aplicación, versión demo", text: "Municipio. Muchos trámites distintos, ordenados para que cualquier vecino los encuentre.", features: ["Turnos, deudas y reclamos", "Clima, avisos y noticias", "Servicios de cada barrio"] },
       { id: "belleza", kind: "Sistema de turnos", text: "Estudio de belleza. Se usa con una mano, desde el celular, entre una cosa y otra.", features: ["Servicios por categoría", "Duración y precio a la vista", "Reserva sin descargar nada"] },
-      { id: "clinica", kind: "Sistema de turnos", text: "Clínica odontológica. Dos botones: sacar un turno o consultar el que ya tenés.", features: ["Reserva online", "Consulta del turno ya sacado", "Acceso separado para el consultorio"] },
+      { id: "clinica", kind: "Sistema de turnos", text: "Clínica odontológica. Apenas entrás ves los próximos horarios libres de cada profesional.", features: ["Horarios libres a la vista, se reservan con un toque", "Tratamientos con su duración", "Consulta del turno ya sacado"] },
     ],
   },
   build: {

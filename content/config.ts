@@ -32,4 +32,6 @@ export const projects: Record<ProjectId, { name: string; url: string; color: str
   clinica: { name: "Clínica Dental Aurora", url: "https://clinica-dental-turnos.vercel.app", color: "#2f5246" },
 };
 
-export const shot = (id: ProjectId, kind: "escritorio" | "celular") => `/img/trabajos/${id}-${kind}.webp`;
+/** Al renovar las capturas, subí este número y nombrá los archivos igual: así nadie ve las viejas guardadas en su navegador. */
+const CAPTURAS = 2;
+export const shot = (id: ProjectId, kind: "escritorio" | "celular") => `/img/trabajos/${id}-${kind}-${CAPTURAS}.webp`;
